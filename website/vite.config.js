@@ -96,7 +96,9 @@ export default defineConfig({
         const guide = pages.find(g => pathname.endsWith('/' + path(g) + 'index.html'))
         const home = guide ? '../../' : './'
         return (guide ? guidePage(guide, html) : html)
-          .replace('<!-- header.html -->', () => read('header.html').replaceAll('{{home}}', home))
+          .replace('<!-- header.html -->', () => read('header.html')
+            .replaceAll('{{home}}#', guide ? '../../#' : '#')
+            .replaceAll('{{home}}', home))
           .replace('<!-- footer.html -->', () => read('footer.html').replaceAll('{{home}}', home))
           .replace('<!-- examples -->', () => cards(guides, home, guide))
           .replace('<!-- articles -->', () => cards(articles, home, guide))

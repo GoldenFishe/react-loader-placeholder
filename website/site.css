@@ -286,6 +286,14 @@ pre {
 }
 
 /* The demo runs the published package. Its controls stay outside marked content. */
+#playground {
+  scroll-margin-top: 24px;
+  border-radius: 28px;
+}
+#playground:target {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
 #demo {
   container-type: inline-size;
 }
