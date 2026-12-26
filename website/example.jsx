@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './copy.js'
-import './stackblitz.js'
 
 function Preview({ Example }) {
   const [loading, setLoading] = useState(true)

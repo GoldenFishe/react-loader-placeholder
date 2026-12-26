@@ -61,7 +61,7 @@ function cards(items, home, current) {
 function guidePage(guide, article) {
   const url = base + path(guide)
   const demo = guide.example ? guides.find(g => g.slug === 'react-skeleton-' + guide.example) : guide
-  const source = read(path(demo) + demo.file).trimEnd()
+  const source = guide.example ? '' : read(path(demo) + demo.file).trimEnd()
   const language = demo.file.split('.')[1]
   const schema = {
     '@context': 'https://schema.org', '@type': 'TechArticle', headline: guide.title,
@@ -76,7 +76,8 @@ function guidePage(guide, article) {
     category: category(guide), tip: guide.tip, exampleUrl: '../../' + path(demo),
     entry: '../../' + path(demo) + demo.file,
     suffix: guide.example ? '' : ' — Live ' + category(demo) + ' Example',
-    code: guide.example ? escape(source) : hljs.highlight(source, { language }).value, article,
+    stackblitz: `https://stackblitz.com/edit/${demo.slug}-demo?file=${demo.file}`,
+    code: source && hljs.highlight(source, { language }).value, article,
   }
   const render = file => read(file).replace(/\{\{(\w+)\}\}/g, (_, key) => fields[key])
   fields.body = render(guide.example ? 'article.html' : 'guide.html')

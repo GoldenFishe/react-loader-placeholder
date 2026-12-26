@@ -5,7 +5,7 @@
         <p>{{description}}</p>
         <div class="actions">
           <a href="#code" class="primary">View code <svg><use href="#down"/></svg></a>
-          <button class="text-link" id="stackblitz" data-file="{{file}}" hidden>Open in StackBlitz <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="text-link" href="{{stackblitz}}" target="_blank" rel="noopener">Open in StackBlitz <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <button class="command" data-copy="install" aria-label="Copy npm install command"><span aria-hidden="true">$</span><code id="install">npm install react-loader-placeholder</code><svg><use href="#copy"/></svg></button>
       </div>

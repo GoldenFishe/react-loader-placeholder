@@ -54,7 +54,7 @@ Pass `null` to show two animated bars. Pass a track to reveal its title and arti
 
 ## Examples
 
-Toggle loading in each live demo, copy the component, or choose **Open in StackBlitz** to edit it in your browser.
+[Try all six examples in StackBlitz](https://stackblitz.com/edit/react-loader-placeholder-examples?file=main.jsx) or open a single demo below to toggle loading and copy its code.
 
 | Live example | What to try |
 | --- | --- |
