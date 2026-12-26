@@ -1,0 +1,40 @@
+<p>A playlist has three different loading problems. A missing title needs a line. A cover with a portrait and a waveform may need a drawing. A sortable chart can already have its final layout while the data refreshes. Here is how three popular approaches handle that choice.</p>
+<h2>Compare the rendering model</h2>
+<p><strong><a href="https://github.com/dvtng/react-loading-skeleton">react-loading-skeleton</a></strong> places a component inside your typography. A heading can render <code>pending ? &lt;Skeleton /&gt; : title</code>. This is a short solution for text, especially when the loaded content has no state. Import the package stylesheet once. <a href="../react-loading-skeleton-alternative/">See the inline example</a>.</p>
+<p><strong><a href="https://github.com/danilowoz/react-content-loader">react-content-loader</a></strong> draws an SVG. It can show the outline of an entire card before any of its children exist. You own the shape coordinates. <a href="../react-content-loader-alternative/">See the SVG example</a>.</p>
+<p><strong><a href="https://github.com/GoldenFishe/react-loader-placeholder">react-loader-placeholder</a></strong> covers marked elements of an existing layout. This is the project documented here. Its children stay mounted when loading changes. Empty fields need dimensions and marked elements must leave <code>::after</code> available.</p>
+<h2>Bundle sizes in bytes</h2>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th align="right">Minified</th>
+<th align="right">Gzip</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>react-loading-skeleton 3.5.0</td>
+<td align="right">2,594</td>
+<td align="right">1,289</td>
+</tr>
+<tr>
+<td>react-content-loader 7.1.2</td>
+<td align="right">3,536</td>
+<td align="right">1,695</td>
+</tr>
+<tr>
+<td>react-loader-placeholder 2.0.0</td>
+<td align="right">5,951</td>
+<td align="right">2,539</td>
+</tr>
+</tbody></table>
+<p>The inline skeleton was the smallest in this test. Its gzip total includes 836 bytes of JavaScript and 453 bytes of CSS, compressed separately. The overlay package includes its style injection code. For the SVG library this measures the default export, excluding the shape definitions you write in your app.</p>
+<h2>Reproduce the measurement</h2>
+<p>Save <a href="../../measure.mjs">measure.mjs</a> in an empty directory. The run used Node 22.17.0, esbuild 0.28.2, ES2020 browser output and gzip level 9. React and React DOM were external. Each entry exported the default component. We included the stylesheet required by the inline example.</p>
+<pre><code class="language-sh">npm init -y
+npm i esbuild@0.28.2 react@19.3.1 react-dom@19.3.1 react-loader-placeholder@2.0.0 react-loading-skeleton@3.5.0 react-content-loader@7.1.2
+node measure.mjs
+</code></pre>
+<p>These figures compare standalone imports. Application code, shared chunks, caching, render time and layout stability are outside this measurement. Compare your production build before choosing a library for its byte count.</p>
+<h2>Try a table refresh</h2>
+<p>Keep the table header and sorting controls outside the marked cells. Put a placeholder inside a cell if a wrapper would otherwise break table semantics. The demo lets you sort during loading. The same behavior is possible with any of these libraries if the sort state belongs to a stable parent.</p>

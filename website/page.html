@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{title}}{{suffix}} | react-loader-placeholder</title>
+  <meta name="description" content="{{description}}">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="{{url}}">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="icon" href="../../mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fbfaf8">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{title}}{{suffix}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{base}}preview.png">
+  <meta property="og:image:alt" content="React skeleton loader playground with a playlist">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{schema}}</script>
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body id="top" class="guide">
+  <!-- header.html -->
+  <main id="main">
+{{body}}
+  </main>
+  <!-- footer.html -->
+  <script type="module">
+    import { mount } from '../../example.jsx'
+    import Example from '{{entry}}'
+    mount(Example)
+  </script>
+</body>
+</html>

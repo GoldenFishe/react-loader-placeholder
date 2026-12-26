@@ -1,0 +1,34 @@
+<p>Save a song in the live player. Toggle loading twice. Should the heart still be selected? For the same track, most people would expect it to stay selected. For a different track, keeping that selection could be a bug.</p>
+<h2>Find the owner of the state</h2>
+<p>Suppose the save button owns a local boolean. During a metadata refresh the parent swaps the whole player for a loading screen.</p>
+<pre><code class="language-jsx">return loading ? &lt;PlayerSkeleton /&gt; : &lt;Player track={track} /&gt;
+</code></pre>
+<p>The player disappears from that position in the tree. When it returns, its local state starts over. Even a perfectly sized skeleton cannot recover that state. You can lift the saved flag into a parent, or keep the player mounted and change only the fields that are waiting for data.</p>
+<h2>Keep the same track mounted</h2>
+<pre><code class="language-jsx">import { useState } from &#39;react&#39;
+import Placeholder from &#39;react-loader-placeholder&#39;
+
+export function Player({ track, loading }) {
+  const [saved, setSaved] = useState(false)
+
+  return (
+    &lt;section aria-busy={loading}&gt;
+      &lt;Placeholder loading={loading}&gt;
+        &lt;h2 data-react-loader-placeholder style={{ minHeight: &#39;1.3em&#39; }}&gt;
+          {track?.title}
+        &lt;/h2&gt;
+      &lt;/Placeholder&gt;
+      &lt;button type=&quot;button&quot; aria-pressed={saved}
+        disabled={!track} onClick={() =&gt; setSaved(!saved)}&gt;
+        {saved ? &#39;Saved&#39; : &#39;Save track&#39;}
+      &lt;/button&gt;
+    &lt;/section&gt;
+  )
+}
+</code></pre>
+<p>Keep the previous track object during a refresh. The button stays outside the hidden title and remains usable. If the application must pause editing, explicitly disable the relevant controls. A visual placeholder does not manage keyboard focus.</p>
+<h2>Reset only when identity changes</h2>
+<pre><code class="language-jsx">&lt;Player key={selectedTrackId} track={track} loading={pending} /&gt;
+</code></pre>
+<p>Use the stable selected ID from navigation. Deriving the key from a temporary null response would reset the player during every fetch. Changing the selected ID deliberately starts a new instance. React documents this behavior in <a href="https://react.dev/learn/preserving-and-resetting-state">Preserving and Resetting State</a>.</p>
+<p>For a real music library, persist favorites by track ID outside the player so they survive navigation and reloads. The local boolean in the demo makes the mount behavior easy to observe. It is also a useful regression test. Save, refresh, check the pressed state, then change the ID and check that the new song starts with its own value.</p>

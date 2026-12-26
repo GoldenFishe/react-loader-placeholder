@@ -1,0 +1,30 @@
+<p>For a song title, the simplest skeleton may be a single expression. For an interactive list, you also have to decide which parts should survive a refresh. The two libraries put that decision in different places.</p>
+<h2>Replace just the missing value</h2>
+<pre><code class="language-jsx">import Skeleton from &#39;react-loading-skeleton&#39;
+import &#39;react-loading-skeleton/dist/skeleton.css&#39;
+
+export function TrackTitle({ title, pending }) {
+  return &lt;h3&gt;{pending ? &lt;Skeleton /&gt; : title}&lt;/h3&gt;
+}
+</code></pre>
+<p>The heading supplies the typography. The inline skeleton sits where the title will appear. Both approaches can use one heading and avoid a duplicate component. In the <a href="https://github.com/dvtng/react-loading-skeleton">library documentation</a>, the count prop also gives you a simple way to fill a block of text.</p>
+<p>Use an explicit pending flag when empty strings or zero are valid responses. A play count of zero is a result.</p>
+<h2>Keep the field mounted</h2>
+<pre><code class="language-jsx">import Placeholder from &#39;react-loader-placeholder&#39;
+
+export function TrackTitle({ title, pending }) {
+  return (
+    &lt;Placeholder loading={pending}&gt;
+      &lt;h3 data-react-loader-placeholder
+        style={{ minHeight: &#39;1.25em&#39;, lineHeight: 1.25 }}&gt;
+        {title}
+      &lt;/h3&gt;
+    &lt;/Placeholder&gt;
+  )
+}
+</code></pre>
+<p>Here a CSS overlay covers the heading. The heading and its children keep their positions in the React tree when only the pending flag changes. There is an extra wrapper in the DOM and a requirement to keep the marked element’s <code>::after</code> free. The wrapper uses <code>display: contents</code>, so review direct-child selectors if you introduce it into an existing layout.</p>
+<h2>Where the difference matters</h2>
+<p>Imagine a row with a title, a duration and a favorite button. If the button is a sibling of the title, replacing the title with an inline skeleton already preserves the button. There is little reason to migrate that row for state preservation alone.</p>
+<p>Now consider a row with several independently marked fields that all refresh together. A shared flag on their placeholder can replace repeated conditional expressions. Keep any controls that must stay visible outside marked subtrees. See the <a href="../preserve-react-state-while-loading/">state preservation walkthrough</a> for a concrete test.</p>
+<p>In the <a href="../react-skeleton-loader-comparison/">bundle comparison</a>, the inline approach also transferred fewer bytes. Prefer it for simple text replacements. Consider the overlay when you want the existing children to keep rendering during a refresh.</p>

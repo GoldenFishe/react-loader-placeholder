@@ -1180,3 +1180,46 @@ footer .brand::before {
   .guide .player :is(th,td) { padding-inline: 5px }
   .guide pre { max-height: 68vh }
 }
+
+/* Articles */
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  column-gap: 6%;
+  padding-block: 72px;
+  align-items: start;
+}
+.reading > :not(aside) { grid-column: 1 }
+.reading h1 { overflow-wrap: anywhere }
+.lead, .experiment > p { color: var(--muted); line-height: 1.6 }
+.lead { font-size: 21px; letter-spacing: -.02em }
+.experiment {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  position: sticky;
+  top: 24px;
+}
+.experiment #demo { margin-top: 20px }
+.experiment .primary:not([hidden]) { display: inline-flex; align-items: center; padding: 13px 16px; gap: 8px }
+.experiment svg { width: 15px; height: 15px }
+.experiment .actions { margin: 20px 0; gap: 16px }
+.prose { font-size: 18px; line-height: 1.75; overflow-wrap: anywhere }
+.prose p { margin-top: 1.25em }
+.prose h2 { margin-top: 1.4em; font-size: clamp(28px, 3vw, 36px) }
+.prose a { color: #5932c1; text-decoration: underline; text-underline-offset: 3px }
+.prose pre { margin-block: 24px; background: #1b192a; border-radius: 18px; color: #f1ebff }
+.prose p code { font-size: .88em; background: #eee9ff; padding: .1em .25em; border-radius: 4px }
+.prose table { width: 100%; border-collapse: collapse; margin-block: 20px; font-size: clamp(13px, 1.4vw, 16px) }
+.prose :is(th,td) { padding: 12px 5px; border-bottom: 1px solid var(--line) }
+.prose th:first-child { text-align: left }
+.gallery strong { overflow-wrap: anywhere }
+@media (max-width: 900px) {
+  .reading { display: block; max-width: 650px; padding-block: 40px }
+  .reading h1 { font-size: clamp(35px, 7vw, 46px) }
+  .lead { font-size: 18px }
+  .experiment { position: static; margin-block: 32px }
+  .prose { font-size: 16px }
+}
+@media (max-height: 740px) {
+  .experiment { position: static }
+}

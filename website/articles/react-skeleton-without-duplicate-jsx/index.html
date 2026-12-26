@@ -1,0 +1,38 @@
+<p>An album card has a cover, a title and a track count. Then someone adds a “Deluxe” badge and moves the artist above the title. If the loading view lives in a second component, that small change needs a second edit. The difference usually shows up on a slow connection, long after the code review.</p>
+<h2>Start with the fields that can be missing</h2>
+<p>The cover and the metadata might arrive in either order. A single early return hides whatever arrived first.</p>
+<pre><code class="language-jsx">if (!album || !artwork) return &lt;AlbumSkeleton /&gt;
+return &lt;AlbumCard album={album} artwork={artwork} /&gt;
+</code></pre>
+<p>That branch is fine when the two views have different jobs. For this card, a visitor with slow image downloads should still see the album title. Represent the two waits explicitly.</p>
+<pre><code class="language-jsx">import Placeholder from &#39;react-loader-placeholder&#39;
+
+export function Album({ album, artwork, coverPending }) {
+  return (
+    &lt;article aria-busy={album == null || coverPending}&gt;
+      &lt;Placeholder loading={coverPending}&gt;
+        &lt;div data-react-loader-placeholder
+          style={{ aspectRatio: &#39;5 / 2&#39;, overflow: &#39;hidden&#39; }}&gt;
+          {artwork &amp;&amp; &lt;img src={artwork} alt=&quot;&quot;
+            style={{ width: &#39;100%&#39;, height: &#39;100%&#39;, objectFit: &#39;cover&#39; }} /&gt;}
+        &lt;/div&gt;
+      &lt;/Placeholder&gt;
+      &lt;Placeholder loading={album == null}&gt;
+        &lt;h2 data-react-loader-placeholder style={{ minHeight: &#39;1.2em&#39; }}&gt;
+          {album?.title}
+        &lt;/h2&gt;
+        &lt;p data-react-loader-placeholder style={{ minHeight: &#39;1.5em&#39; }}&gt;
+          {album?.tracks} tracks
+        &lt;/p&gt;
+      &lt;/Placeholder&gt;
+    &lt;/article&gt;
+  )
+}
+</code></pre>
+<p>Install with <code>npm install react-loader-placeholder</code> in a React 18 or 19 app. The parent supplies the album metadata and controls the image request. Set <code>coverPending</code> to false on both success and failure. The <a href="../../examples/react-skeleton-image/">image example</a> shows how to handle a failed request and offer a retry.</p>
+<h2>Check all four combinations</h2>
+<p>Start with both responses pending. The title has a minimum height and the cover has an aspect ratio, so each has space to paint. Let the title arrive first. The reader can now identify the album while its cover is pending. Reverse the order and the artwork becomes visible before the title. Once both arrive, there is still only one card layout to maintain.</p>
+<p>The demo uses nested placeholders instead of siblings to show a second way to isolate these states. The closest placeholder controls each marked field. Avoid marking the entire card when only a few fields are pending.</p>
+<h2>Decide when to skip a skeleton</h2>
+<p>If the same album is refreshing in the background, keep its previous title visible until a replacement arrives. A small “Updating…” status may be enough. When the user switches albums, clear or replace the stale title so the wrong album never appears next to the new cover.</p>
+<p>There is a CSS cost. The library paints with <code>::after</code>, so keep that pseudo-element free on each marked field. If the design already uses it for a badge, move the marker to a suitable parent or use an <a href="../react-loading-skeleton-alternative/">inline skeleton</a>.</p>

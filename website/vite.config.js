@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
+import { articles } from './articles.js'
 import hljs from 'highlight.js/lib/core'
 import javascript from 'highlight.js/lib/languages/javascript'
 import typescript from 'highlight.js/lib/languages/typescript'
@@ -42,21 +43,26 @@ const guides = [
 ]
 
 const read = file => readFileSync(file, 'utf8')
-const path = guide => 'examples/' + guide.slug + '/'
+const pages = [...guides, ...articles]
+const path = page => (page.example ? 'articles/' : 'examples/') + page.slug + '/'
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 
-function cards(home, current) {
-  return '<div class="gallery">' + guides.filter(g => g !== current).map(g =>
-    `<a href="${home + path(g)}"><span class="kind">${g.file.split('.')[1].toUpperCase()}</span>
+const category = page => page.file ? page.file.split('.')[1].toUpperCase()
+  : page.slug.endsWith('alternative') || page.slug.endsWith('comparison') ? 'Comparison' : 'Tutorial'
+
+function cards(items, home, current) {
+  return '<div class="gallery">' + items.filter(g => g !== current).map(g =>
+    `<a href="${home + path(g)}"><span class="kind">${category(g)}</span>
     <strong>${g.title}<svg aria-hidden="true"><use href="#arrow"/></svg></strong>
-    <span>${g.summary}</span></a>`).join('') + '</div>'
+    <span>${g.summary || g.description}</span></a>`).join('') + '</div>'
 }
 
 // Put the actual demo source in the HTML so the copy button and the preview stay in sync.
 function guidePage(guide, article) {
   const url = base + path(guide)
-  const source = read(path(guide) + guide.file).trimEnd()
-  const language = guide.file.split('.')[1]
+  const demo = guide.example ? guides.find(g => g.slug === 'react-skeleton-' + guide.example) : guide
+  const source = read(path(demo) + demo.file).trimEnd()
+  const language = demo.file.split('.')[1]
   const schema = {
     '@context': 'https://schema.org', '@type': 'TechArticle', headline: guide.title,
     description: guide.description, url, inLanguage: 'en', image: base + 'preview.png',
@@ -66,27 +72,33 @@ function guidePage(guide, article) {
   const fields = {
     title: guide.title, description: escape(guide.description), url, base,
     heading: guide.title.replace('React Skeleton ', 'React Skeleton <em>') + '</em>',
-    schema: JSON.stringify(schema), file: guide.file, language: language.toUpperCase(),
-    code: hljs.highlight(source, { language }).value, article,
+    schema: JSON.stringify(schema), file: demo.file, language: language.toUpperCase(),
+    category: category(guide), tip: guide.tip, exampleUrl: '../../' + path(demo),
+    entry: '../../' + path(demo) + demo.file,
+    suffix: guide.example ? '' : ' — Live ' + category(demo) + ' Example',
+    code: guide.example ? escape(source) : hljs.highlight(source, { language }).value, article,
   }
-  return read('guide.html').replace(/\{\{(\w+)\}\}/g, (_, key) => fields[key])
+  const render = file => read(file).replace(/\{\{(\w+)\}\}/g, (_, key) => fields[key])
+  fields.body = render(guide.example ? 'article.html' : 'guide.html')
+  return render('page.html')
 }
 
 export default defineConfig({
   build: {
-    rolldownOptions: { input: ['index.html', ...guides.map(g => path(g) + 'index.html')] },
+    rolldownOptions: { input: ['index.html', ...pages.map(g => path(g) + 'index.html')] },
   },
   plugins: [{
     name: 'documentation',
     transformIndexHtml: {
       order: 'pre',
       handler(html, { path: pathname }) {
-        const guide = guides.find(g => pathname.endsWith('/' + path(g) + 'index.html'))
+        const guide = pages.find(g => pathname.endsWith('/' + path(g) + 'index.html'))
         const home = guide ? '../../' : './'
         return (guide ? guidePage(guide, html) : html)
           .replace('<!-- header.html -->', () => read('header.html').replaceAll('{{home}}', home))
           .replace('<!-- footer.html -->', () => read('footer.html').replaceAll('{{home}}', home))
-          .replace('<!-- examples -->', () => cards(home, guide))
+          .replace('<!-- examples -->', () => cards(guides, home, guide))
+          .replace('<!-- articles -->', () => cards(articles, home, guide))
       },
     },
   }],

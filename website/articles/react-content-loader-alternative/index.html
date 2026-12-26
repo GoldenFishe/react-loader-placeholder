@@ -1,0 +1,44 @@
+<p>A designer hands you a loading card with a circle, two lines and a rounded rectangle. Should you draw those shapes or cover the matching elements in the actual card? The answer depends on whether the loading artwork should follow the finished layout.</p>
+<h2>Draw a custom SVG</h2>
+<pre><code class="language-jsx">import ContentLoader from &#39;react-content-loader&#39;
+
+export function AlbumSkeleton({ id }) {
+  return (
+    &lt;ContentLoader uniqueKey={id} viewBox=&quot;0 0 320 80&quot;
+      width=&quot;100%&quot; style={{ height: &#39;auto&#39; }}&gt;
+      &lt;circle cx=&quot;40&quot; cy=&quot;40&quot; r=&quot;36&quot; /&gt;
+      &lt;rect x=&quot;92&quot; y=&quot;18&quot; width=&quot;204&quot; height=&quot;16&quot; rx=&quot;5&quot; /&gt;
+      &lt;rect x=&quot;92&quot; y=&quot;48&quot; width=&quot;126&quot; height=&quot;12&quot; rx=&quot;4&quot; /&gt;
+    &lt;/ContentLoader&gt;
+  )
+}
+</code></pre>
+<p>The viewBox makes the three shapes scale together. Use a stable, unique ID for each instance when rendering on the server, as described in the <a href="https://github.com/danilowoz/react-content-loader">react-content-loader documentation</a>. You can render this drawing before the real card exists.</p>
+<p>A breakpoint can change the design. If the real card stacks the title under the cover on a phone, scaling this horizontal drawing keeps the lines on the right. You can provide another SVG for the narrow layout or switch to a placeholder attached to the real card.</p>
+<h2>Cover a responsive layout</h2>
+<pre><code class="language-jsx">import Placeholder from &#39;react-loader-placeholder&#39;
+
+export function Album({ album, pending }) {
+  return (
+    &lt;Placeholder loading={pending}&gt;
+      &lt;article className=&quot;album&quot;&gt;
+        &lt;div data-react-loader-placeholder style={{ aspectRatio: &#39;1&#39; }}&gt;
+          {album?.src &amp;&amp; &lt;img src={album.src} width=&quot;100%&quot; alt=&quot;&quot; /&gt;}
+        &lt;/div&gt;
+        &lt;h3 data-react-loader-placeholder style={{ minHeight: &#39;1.3em&#39; }}&gt;
+          {album?.title}
+        &lt;/h3&gt;
+      &lt;/article&gt;
+    &lt;/Placeholder&gt;
+  )
+}
+</code></pre>
+<pre><code class="language-css">.album { display: grid; grid-template-columns: 80px 1fr; gap: 12px; }
+.album img { display: block; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 420px) {
+  .album { grid-template-columns: 1fr; }
+}
+</code></pre>
+<p>The browser positions the marked boxes at both widths. Here the pending flag tracks metadata. If the image download itself controls loading, use the <a href="../../examples/react-skeleton-image/">image load and error example</a>.</p>
+<h2>Which approach fits the card?</h2>
+<p>Pick SVG for a deliberate silhouette, especially if mounting the final view is expensive. Pick an overlay when CSS already describes the right geometry. The overlay keeps children mounted, so expensive work can still run behind it. The <a href="../react-skeleton-loader-comparison/">size comparison</a> covers the cost of importing each approach.</p>

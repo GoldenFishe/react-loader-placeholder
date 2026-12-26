@@ -1,0 +1,32 @@
+<p>A skeleton can look exactly right on a wide monitor and still push a button down on a phone. A title that fits on one line at 480 pixels may need three lines at 240 pixels. The useful test is to follow the button below the title while the real text arrives.</p>
+<h2>Give the browser dimensions before the image arrives</h2>
+<p>For a square cover, put the ratio on a box that exists before the network request finishes. The marker belongs on that box because an image is a replaced element. The loading overlay needs a place to draw its pseudo-element.</p>
+<pre><code class="language-jsx">&lt;Placeholder loading={pending}&gt;
+  &lt;div data-react-loader-placeholder className=&quot;cover&quot;&gt;
+    {src &amp;&amp; &lt;img src={src} alt={description} /&gt;}
+  &lt;/div&gt;
+&lt;/Placeholder&gt;
+</code></pre>
+<pre><code class="language-css">.cover { aspect-ratio: 1; overflow: hidden; }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+</code></pre>
+<p>A square crop works for album art. If the full picture matters, use its intrinsic width and height when available and choose a ratio that fits the original. Include an error state inside the same box. An image that fails should leave the next control in a predictable place.</p>
+<h2>Give text a deliberate budget</h2>
+<p>A 20 px title with a line height of 1.25 uses 25 px per line. Two lines need 50 px. Express that in em so the space scales with the title font.</p>
+<pre><code class="language-css">.album-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+</code></pre>
+<p>Apply the rule before and after loading. Removing the minimum height on success makes a one-line title pull the content below it up by 25 px. A three-line title still pushes it down by 25 px. That is an explicit trade-off between unused space and unexpected movement. A loader cannot predict the length of a string the server has yet to send.</p>
+<h2>Measure a displacement</h2>
+<p>Give the next control an ID of <code>play</code>. In a test page, capture its position after fonts load and before the data request completes. Call the returned function after React paints the title.</p>
+<pre><code class="language-js">function trackButton() {
+  const button = document.querySelector(&#39;#play&#39;)
+  const top = button.getBoundingClientRect().top
+  return () =&gt; button.getBoundingClientRect().top - top
+}
+</code></pre>
+<p>Keep the scroll position fixed. Repeat at narrow and wide widths, with a long translated title and with an image error. The result is a distance in CSS pixels. For the page&#39;s cumulative layout shift score, inspect layout shifts in a performance trace and follow the <a href="https://web.dev/articles/cls">CLS measurement guide</a>. A click-driven demo alone cannot establish a production CLS score.</p>

@@ -78,3 +78,12 @@ Install with `npm install react-loader-placeholder@1`. The loading wrapper is a 
 - [Source and documentation](https://github.com/GoldenFishe/react-loader-placeholder)
 - [npm](https://www.npmjs.com/package/react-loader-placeholder)
 - [MIT license](https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md)
+
+## Guides and comparisons
+
+- [Stop writing skeleton components twice in React](https://goldenfishe.github.io/react-loader-placeholder/articles/react-skeleton-without-duplicate-jsx/)
+- [How to reduce layout shifts with React skeletons](https://goldenfishe.github.io/react-loader-placeholder/articles/react-skeleton-layout-shifts/)
+- [How to preserve React state while loading](https://goldenfishe.github.io/react-loader-placeholder/articles/preserve-react-state-while-loading/)
+- [React skeleton loaders compared](https://goldenfishe.github.io/react-loader-placeholder/articles/react-skeleton-loader-comparison/)
+- [react-loading-skeleton vs react-loader-placeholder](https://goldenfishe.github.io/react-loader-placeholder/articles/react-loading-skeleton-alternative/)
+- [react-content-loader vs react-loader-placeholder](https://goldenfishe.github.io/react-loader-placeholder/articles/react-content-loader-alternative/)
