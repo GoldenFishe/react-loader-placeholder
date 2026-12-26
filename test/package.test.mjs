@@ -28,8 +28,11 @@ for (const [format, load] of [
 
     const { default: Placeholder } = await load()
     const rules = Array.from(document.styleSheets[0].cssRules)
-    const overlayRules = element => rules.filter(({ selectorText }) =>
-      selectorText?.endsWith('::after') && element.matches(selectorText.replace(/::after$/, ''))
+    const scope = rules.find(rule => rule instanceof window.CSSScopeRule)
+    assert.ok(scope, 'Missing CSS scope for nested placeholders')
+    const overlayRules = element => Array.from(scope.cssRules).filter(({ selectorText }) =>
+      selectorText.endsWith('::after') && element.closest(scope.end)?.matches(scope.start) &&
+      element.matches(selectorText.replace(/::after$/, ''))
     )
     function Counter() {
       const [count, setCount] = useState(0)
@@ -57,7 +60,9 @@ for (const [format, load] of [
     assert.equal(overlay.animation, 'var(--rlp-animation)')
     const animation = () => window.getComputedStyle(wrapper).getPropertyValue('--rlp-animation')
     assert.ok(animation().includes(keyframes.name))
-    assert.ok(button.hasAttribute('inert'))
+    assert.equal(overlay.visibility, 'visible')
+    assert.equal(overlay.pointerEvents, 'none')
+    assert.ok(!button.hasAttribute('inert'))
     // jsdom loses unresolved background shorthands when background-size is set.
     assert.match(document.head.querySelector('style').textContent, /var\(\s*--react-loader-placeholder-background\s*\)/)
     assert.equal(wrapper.style.getPropertyValue('--background'), '')

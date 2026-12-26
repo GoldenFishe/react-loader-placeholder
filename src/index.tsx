@@ -1,6 +1,5 @@
 import type {CSSProperties, ReactNode} from 'react';
 
-import {usePlaceholderRef} from './usePlaceholderRef';
 import styles from './styles.module.css';
 
 export interface ReactLoaderPlaceholderProps {
@@ -31,8 +30,6 @@ type WrapperStyle = CSSProperties & {
 const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
     const {loading, children, color, disableAnimation, className, style} = props;
 
-    const ref = usePlaceholderRef();
-
     if (!loading) {
         return <div data-rlp-root="" style={{display: 'contents'}}>{children}</div>;
     }
@@ -48,7 +45,7 @@ const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
         : style;
 
     return (
-        <div data-rlp-root="" ref={ref} className={classNames} style={wrapperStyle}>
+        <div data-rlp-root="" className={classNames} style={wrapperStyle}>
             {children}
         </div>
     );

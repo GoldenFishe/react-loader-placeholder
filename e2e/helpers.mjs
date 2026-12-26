@@ -17,7 +17,7 @@ export function overlay(locator) {
   return locator.evaluate(element => {
     const style = getComputedStyle(element, '::after')
     return {
-      visible: !['none', 'normal'].includes(style.content),
+      visible: style.visibility === 'visible' && !['none', 'normal'].includes(style.content),
       color: style.backgroundColor,
       image: style.backgroundImage,
       animation: style.animationName,

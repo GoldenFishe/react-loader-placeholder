@@ -14,20 +14,32 @@
     }
 }
 
-:where([data-rlp-overlay]) {
-    position: relative;
-    isolation: isolate;
-}
+/* Stop at every nested placeholder, even when the nested instance is idle. */
+@scope (.container) to ([data-rlp-root]) {
+    :where([data-react-loader-placeholder="true"]) {
+        position: relative;
+        isolation: isolate;
+    }
 
-[data-rlp-overlay]::after {
-    content: '';
-    background: var(--react-loader-placeholder-background);
-    background-size: 400% 400%;
-    position: absolute;
-    inset: 0;
-    border-radius: 4px;
-    animation: var(--rlp-animation);
-    z-index: 1;
+    [data-react-loader-placeholder="true"],
+    [data-react-loader-placeholder="true"] * {
+        /* A descendant can otherwise opt back into focus with visibility: visible. */
+        visibility: hidden !important;
+        interactivity: inert;
+    }
+
+    [data-react-loader-placeholder="true"]::after {
+        content: '';
+        visibility: visible;
+        pointer-events: none;
+        background: var(--react-loader-placeholder-background);
+        background-size: 400% 400%;
+        position: absolute;
+        inset: 0;
+        border-radius: 4px;
+        animation: var(--rlp-animation);
+        z-index: 1;
+    }
 }
 
 @keyframes loading {

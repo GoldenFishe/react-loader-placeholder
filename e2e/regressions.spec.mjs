@@ -105,14 +105,15 @@ test.describe('Layout and interaction regressions', () => {
   test('late markers disable only their own subtree and restore prior inert state', async ({ page, render }) => {
     await render({ loading: true })
     await page.locator('#plain').evaluate(container => {
-      container.innerHTML = '<div id="late"><input></div><button inert data-react-loader-placeholder="true">Disabled</button>'
+      container.innerHTML = '<div id="late"><input style="visibility:visible"></div><button inert data-react-loader-placeholder="true">Disabled</button>'
     })
     const late = page.locator('#late')
     const field = late.locator('input')
     const disabled = page.locator('#plain button')
     await field.fill('draft')
     await late.evaluate(el => el.setAttribute('data-react-loader-placeholder', 'true'))
-    await expect(late).toHaveAttribute('inert', '')
+    await expect(late).toHaveCSS('visibility', 'hidden')
+    await expect(field).toHaveCSS('visibility', 'hidden')
     expect((await overlay(late)).visible).toBe(true)
     await field.focus()
     await expect(field).not.toBeFocused()
@@ -130,7 +131,31 @@ test.describe('Layout and interaction regressions', () => {
       await render({ scenario: 'nested', loading, color: 'red', inner })
       const second = page.locator('#second')
       expect(await overlay(second)).toMatchObject({ visible: true, color: 'rgb(0, 0, 255)', animation: 'none' })
-      await expect(second).toHaveAttribute('inert', '')
+      await expect(second).toHaveCSS('visibility', 'hidden')
     }
   })
+})
+
+test('painted overlays cover text and buttons while unmarked inputs stay accessible', async ({ page, render }) => {
+  for (const [scenario, selector] of [['state', 'button'], ['default', '#target']]) {
+    await render({ scenario, loading: true, disableAnimation: true, color: 'red' })
+    const target = page.locator(selector)
+    const box = await target.boundingBox()
+    // Sample the rendered pixels, since a computed pseudo-element may not be painted.
+    const png = await page.screenshot({ clip: box })
+    const center = await page.evaluate(async base64 => {
+      const image = new Image()
+      image.src = 'data:image/png;base64,' + base64
+      await image.decode()
+      const context = document.createElement('canvas').getContext('2d')
+      context.drawImage(image, -Math.floor(image.width / 2), -Math.floor(image.height / 2))
+      return Array.from(context.getImageData(0, 0, 1, 1).data)
+    }, png.toString('base64'))
+    expect(center).toEqual([255, 0, 0, 255])
+    if (scenario === 'state') {
+      await expect(page.getByRole('button')).toHaveCount(0)
+      await page.keyboard.press('Tab')
+      await expect(page.getByLabel('Draft')).toBeFocused()
+    }
+  }
 })

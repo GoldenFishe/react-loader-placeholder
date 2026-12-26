@@ -33,12 +33,17 @@ with `display: contents` by default. It preserves flex and grid layout but
 still counts as a parent for CSS selectors such as `>`. Put sizing, padding
 and borders on children. Use the component where a `div` is valid.
 
-In the browser each marked element belongs to its nearest placeholder.
-While loading, marked subtrees become `inert`, including their links and
-form controls. This removes them from keyboard navigation and the accessibility
-tree. Keep status messages and interactive controls outside the marked subtree.
-To load nested sections independently, mark their individual content rather
-than a common ancestor. Effects start when React mounts or hydrates the wrapper.
+Placeholders require CSS `@scope`. Each wrapper styles only its own marked
+descendants, including elements added later. Browsers without `@scope` show
+the original content and leave controls enabled.
+
+While loading, CSS hides marked content with `visibility: hidden` and shows
+only the `::after` overlay. The original content keeps its layout space but
+is unavailable to pointer and keyboard users and hidden from assistive
+technology. Existing HTML `inert` attributes stay untouched. Keep status
+messages and controls that must remain usable outside the marked subtree.
+For independent nested sections, mark their individual content instead of
+a common ancestor.
 
 ## Props
 
