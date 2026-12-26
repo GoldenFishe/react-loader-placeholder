@@ -5,10 +5,19 @@
     --background: linear-gradient(-45deg, #EE7752, #E73C7E, #23A6D5, #23D5AB);
 }
 
-.container [data-react-loader-placeholder="true"] {
+/* Use the application's positioning when it supplies one. */
+:where(.container [data-react-loader-placeholder="true"]) {
     position: relative;
-    top: 0;
-    left: 0;
+}
+
+@supports not selector(:where(*)) {
+    .container [data-react-loader-placeholder="true"] {
+        position: relative;
+    }
+}
+
+.container [data-react-loader-placeholder="true"] {
+    isolation: isolate;
 }
 
 .container [data-react-loader-placeholder="true"]::after {
@@ -29,14 +38,17 @@
     animation: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .container [data-react-loader-placeholder="true"]::after {
+        animation: none;
+    }
+}
+
 @keyframes loading {
-    0% {
-        background-position: 0 50%
+    0%, 100% {
+        background-position: 0 50%;
     }
     50% {
-        background-position: 100% 50%
-    }
-    100% {
-        background-position: 0 50%
+        background-position: 100% 50%;
     }
 }

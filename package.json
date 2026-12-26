@@ -1,48 +1,92 @@
 {
   "name": "react-loader-placeholder",
-  "version": "1.1.11",
-  "description": "A React library used to make your loader awesome",
-  "private": false,
-  "main": "./dist/index.js",
-  "exports": "./dist/index.es.js",
-  "scripts": {
-    "build": "rollup -c"
-  },
-  "types": "dist/index.d.ts",
+  "version": "1.2.0",
+  "description": "React skeleton loader for existing layouts. Add animated loading placeholders with a data attribute. Includes TypeScript types.",
+  "keywords": [
+    "react",
+    "react-skeleton-loader",
+    "loading-skeleton",
+    "skeleton-loader",
+    "skeleton-screen",
+    "loading-placeholder",
+    "content-loader",
+    "skeleton",
+    "placeholder",
+    "loading",
+    "loader",
+    "css-animation",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Riazanov Anton <ag.riazanov@gmail.com>",
+  "homepage": "https://github.com/GoldenFishe/react-loader-placeholder/tree/1.x#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GoldenFishe/react-loader-placeholder.git"
   },
-  "keywords": [
-    "react",
-    "loading",
-    "loader",
-    "placeholder",
-    "progress",
-    "spinner",
-    "awesome",
-    "skeleton"
-  ],
-  "author": "Riazanov Anton <ag.riazanov@gmail.com>",
-  "license": "MIT",
   "bugs": {
     "url": "https://github.com/GoldenFishe/react-loader-placeholder/issues"
   },
-  "homepage": "https://github.com/GoldenFishe/react-loader-placeholder#readme",
+  "private": false,
   "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": true,
+  "files": [
+    "dist/index.js",
+    "dist/index.cjs",
+    "dist/index.d.ts",
+    "dist/index.d.cts"
+  ],
+  "scripts": {
+    "build": "rslib build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit && playwright test",
+    "prepack": "npm run build",
+    "test:unit": "npm run build && node --test && npm run test:types && publint",
+    "test:browser": "npm run build && playwright test",
+    "preview:test": "vite build e2e && vite preview e2e --host 127.0.0.1 --port 4173 --strictPort",
+    "test:types": "tsc --ignoreConfig --strict --noEmit --module nodenext checks/consumer.mts checks/consumer.cts && npm run test:types:min",
+    "test:types:min": "tsc -p checks/tsconfig.react18.json"
+  },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^28.0.0",
-    "@rollup/plugin-node-resolve": "^15.3.0",
-    "@rollup/plugin-terser": "^0.4.4",
-    "@rollup/plugin-typescript": "^12.1.0",
-    "@types/react": "^18.3.11",
-    "@types/react-dom": "^18.0.0",
-    "rollup": "^4.24.0",
-    "rollup-plugin-postcss": "^4.0.2",
-    "typescript": "^5.6.3"
+    "@playwright/test": "^1.66.1",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@rslib/core": "^1.1.4",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/scheduler": "0.16.8",
+    "jsdom": "^31.3.0",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-types-18": "npm:@types/react@18.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "peerDependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^22.22.2 || ^24.15.0 || >=26.0.0",
+      "onFail": "warn"
+    }
   }
 }
