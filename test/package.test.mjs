@@ -61,10 +61,6 @@ for (const [format, load] of [
       rule instanceof window.CSSKeyframesRule && animation().split(/\s+/).includes(rule.name)
     )
     assert.ok(keyframes?.cssRules.length, 'Missing gradient keyframes')
-    const focusAnimation = window.getComputedStyle(wrapper).getPropertyValue('--rlp-focus-animation')
-    assert.ok(rules.some(rule =>
-      rule instanceof window.CSSKeyframesRule && focusAnimation.split(/\s+/).includes(rule.name)
-    ), 'Missing focus signal keyframes')
     assert.equal(overlay.visibility, 'visible')
     assert.equal(overlay.pointerEvents, 'none')
     assert.ok(!button.hasAttribute('inert'))

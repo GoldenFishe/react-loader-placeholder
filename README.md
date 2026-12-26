@@ -48,11 +48,11 @@ messages and controls that must remain usable outside the marked subtree.
 For independent nested sections, mark their individual content instead of
 a common ancestor.
 
-Some older browsers retain focus on a control that becomes hidden. A
-zero-duration CSS animation signals that case to React, which releases focus
-and blocks input arriving before the signal. Use `disableAnimation` or the
-reduced motion preference to stop the gradient. A global `animation: none
-!important` on pseudo-elements can suppress the focus signal as well.
+The wrapper checks focus when React commits a loading render. It also blocks
+keyboard input and paste on hidden controls. On older engines that keep a
+hidden control focused, changing a marker outside a wrapper render can leave
+focus there until the next input or render. When changing a marker manually,
+blur a focused descendant before hiding it.
 
 ## Props
 

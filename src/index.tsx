@@ -1,4 +1,4 @@
-import type {AnimationEvent, CSSProperties, ReactNode, SyntheticEvent} from 'react';
+import {useRef, type CSSProperties, type ReactNode} from 'react';
 
 import styles from './styles.module.css';
 
@@ -21,26 +21,22 @@ type WrapperStyle = CSSProperties & {
     '--react-loader-placeholder-background'?: string;
 };
 
-/** Older engines can keep focus inside content that just became hidden. */
-function releaseHiddenFocus(event: SyntheticEvent<HTMLDivElement>) {
-    const {activeElement: active, defaultView: view} = event.currentTarget.ownerDocument;
-    if (!view || !(active instanceof view.HTMLElement) || active.closest('[data-rlp-root]') !== event.currentTarget) {
-        return;
-    }
-
-    if (!active.closest('[data-react-loader-placeholder="true"]') || view.getComputedStyle(active).visibility !== 'hidden') {
-        return;
-    }
-
-    // Keyboard input can arrive before the browser dispatches animationstart.
-    event.preventDefault();
-    event.stopPropagation();
-    active.blur();
+function isCovered(root: HTMLElement, target: EventTarget | null): target is HTMLElement {
+    const view = root.ownerDocument.defaultView;
+    return !!view && target instanceof view.HTMLElement
+        && target.closest('[data-rlp-root]') === root
+        && !!target.closest('[data-react-loader-placeholder="true"]')
+        && view.getComputedStyle(target).visibility === 'hidden';
 }
 
-function onAnimationStart(event: AnimationEvent<HTMLDivElement>) {
-    if (event.animationName === styles.releaseFocus) {
-        releaseHiddenFocus(event);
+// WebKit may send native beforeinput to a hidden field after it loses focus.
+const guardedEvents = ['focus', 'keydown', 'beforeinput', 'paste'];
+
+function blockHiddenInput(this: HTMLElement, event: Event) {
+    if (isCovered(this, event.target)) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.target.blur();
     }
 }
 
@@ -52,6 +48,19 @@ function onAnimationStart(event: AnimationEvent<HTMLDivElement>) {
  */
 const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
     const {loading, children, color, disableAnimation, className, style} = props;
+    const wrapper = useRef<HTMLDivElement | null>(null);
+
+    function attach(root: HTMLDivElement | null) {
+        for (const type of guardedEvents) {
+            wrapper.current?.removeEventListener(type, blockHiddenInput, true);
+            root?.addEventListener(type, blockHiddenInput, true);
+        }
+        wrapper.current = root;
+        if (root) {
+            const active = root.ownerDocument.activeElement;
+            if (isCovered(root, active)) active.blur();
+        }
+    }
 
     if (!loading) {
         return <div data-rlp-root="" style={{display: 'contents'}}>{children}</div>;
@@ -68,15 +77,7 @@ const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
         : style;
 
     return (
-        <div
-            data-rlp-root=""
-            className={classNames}
-            style={wrapperStyle}
-            onAnimationStartCapture={onAnimationStart}
-            onKeyDownCapture={releaseHiddenFocus}
-            onBeforeInputCapture={releaseHiddenFocus}
-            onPasteCapture={releaseHiddenFocus}
-        >
+        <div data-rlp-root="" className={classNames} style={wrapperStyle} ref={attach}>
             {children}
         </div>
     );
