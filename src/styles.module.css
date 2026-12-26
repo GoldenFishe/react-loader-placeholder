@@ -2,7 +2,7 @@
     width: 100%;
     height: 100%;
     flex: 1 0 auto;
-    --background: linear-gradient(-45deg, #EE7752, #E73C7E, #23A6D5, #23D5AB);
+    --react-loader-placeholder-background: linear-gradient(-45deg, #EE7752, #E73C7E, #23A6D5, #23D5AB);
 }
 
 .container [data-react-loader-placeholder="true"] {
@@ -13,7 +13,7 @@
 
 .container [data-react-loader-placeholder="true"]::after {
     content: '';
-    background: var(--background);
+    background: var(--react-loader-placeholder-background);
     background-size: 400% 400%;
     position: absolute;
     width: 100%;

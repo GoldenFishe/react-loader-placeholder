@@ -1,36 +1,66 @@
-# react-loader-placeholder 
-![npm version](https://badge.fury.io/js/react-loader-placeholder.svg)
-![npm](https://img.shields.io/npm/dm/react-loader-placeholder)
-![npm bundle size](https://img.shields.io/bundlephobia/min/react-loader-placeholder?color=green)
+# react-loader-placeholder
 
-Make beautiful, animated loading that easy adapt to your app.
-
-![Gif in action](https://media.giphy.com/media/JU3rc5Tn6kpYUNMnah/giphy.gif)
+Show animated placeholders over selected elements while data loads. Works with React 18 and 19.
 
 ## Install
 
-`npm install react-loader-placeholder`
-
-## Principles
-The `<ReactLoaderPlaceholder>`  uses HTML `data` attribute for mark items and CSS for style that items. 
-
-![Base usabe code](https://i.imgur.com/TJjPSr2.png)
+```sh
+npm install react-loader-placeholder
+```
 
 ## Usage
 
-1. Wrap component or HTML with `<ReactLoaderPlaceholder>`.
-2. Set `loading` prop.
-3. Mark HTML items with `data-react-loader-placeholder={true}` attribute.
-4. ?????
-5. PROFIT.
+```tsx
+import Placeholder from 'react-loader-placeholder'
 
-If you need to enable or disable not all marked items, just set `data-react-loader-placeholder}` to `true` or `false`.
+export function Profile({ loading, name }: { loading: boolean; name?: string }) {
+  return (
+    <Placeholder loading={loading}>
+      <h2 data-react-loader-placeholder={true} style={{ minHeight: '1lh' }}>
+        {name}
+      </h2>
+    </Placeholder>
+  )
+}
+```
 
-##Props
+Styles load automatically in the browser. Mark DOM elements that support a
+`::after` pseudo-element. For images, mark a wrapping element. Reserve space
+for empty content with CSS.
 
-The `<ReactLoaderPlaceholder>`  component props:
-- **loading** `boolean` _required_ - Enable or disable placeholder.
-- **color** `string` _optional_ - Background color of placeholder item.
-- **disableAnimation** `boolean` _optional_ - Enable or disable animation.
-- **className** `string` _optional_ 
-- **style** `Object` _optional_
+Children stay mounted when `loading` changes. The wrapper is always a `div`.
+When idle it uses `display: contents`, so it has no layout box but still
+counts as a parent for CSS selectors such as `>`. Use it where a `div` is valid.
+
+## Props
+
+| Prop | Type | Effect |
+| --- | --- | --- |
+| `loading` | `boolean` | Show overlays on marked descendants. Required. |
+| `children` | `ReactNode` | Content to render. Required. |
+| `color` | `string` | CSS background for the overlay. Removing it restores the default gradient unless overridden by CSS. |
+| `disableAnimation` | `boolean` | Stop the background animation. |
+| `className` | `string` | Add a class to the loading wrapper. |
+| `style` | `CSSProperties` | Apply inline styles to the loading wrapper. |
+
+## Package formats
+
+Use the default import in ES modules or
+`const { default: Placeholder } = require('react-loader-placeholder')` in CommonJS.
+Both formats include TypeScript declarations. React and React DOM are peer dependencies.
+
+## Development
+
+Use the Node.js version in `.nvmrc` and npm 12. Keep optional dependencies enabled
+for the native build tools.
+
+```sh
+npm ci
+npm test
+npm pack --dry-run
+```
+
+`npm run build` runs Rslib to generate ESM, CommonJS and their declarations in `dist/`.
+Rslib bundles CSS Modules into each entry and keeps React external.
+`npm test` builds, tests both entry points in jsdom and runs publint.
+The prepack script rebuilds the package before packing.

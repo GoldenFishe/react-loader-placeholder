@@ -1,53 +1,54 @@
-import {CSSProperties, Fragment, ReactNode, useLayoutEffect, useRef} from 'react';
+import type {CSSProperties, ReactNode} from 'react';
 
-import styles from './styles.css'
+import styles from './styles.module.css';
 
 export interface ReactLoaderPlaceholderProps {
-    loading: boolean,
+    /** Show placeholders over descendants marked with `data-react-loader-placeholder="true"`. */
+    loading: boolean;
+    /** Content that stays mounted while loading changes. */
     children: ReactNode;
-    color?: string,
-    disableAnimation?: boolean,
-    className?: string,
-    style?: CSSProperties,
+    /** CSS background for the placeholders. Defaults to an animated gradient. */
+    color?: string;
+    /** Stop the background animation while keeping the placeholders visible. */
+    disableAnimation?: boolean;
+    /** Additional class applied to the wrapper only while loading. */
+    className?: string;
+    /** Inline styles applied to the wrapper only while loading. */
+    style?: CSSProperties;
 }
+
+type WrapperStyle = CSSProperties & {
+    '--react-loader-placeholder-background'?: string;
+};
 
 /**
- * ReactLoaderPlaceholder Component
- * @param {Object} props
- * @param {boolean} props.loading - Set visible placeholder.
- * @param {ReactNode} props.children - Elements to show when loading is false.
- * @param {string} [props.color] - background color of placeholder.
- * @param {boolean} [props.disableAnimation] - Disable placeholder's animation.
- * @param {string} [props.className] - className.
- * @param {CSSProperties} [props.style] - style Object.
+ * Displays loading placeholders over marked elements without remounting children.
+ * The wrapper uses `display: contents` when idle.
+ *
+ * @param props - Placeholder settings and content.
  */
-const ReactLoaderPlaceholder = ({
-                                    loading,
-                                    color,
-                                    disableAnimation,
-                                    className,
-                                    style,
-                                    children
-                                }: ReactLoaderPlaceholderProps) => {
-    const containerRef = useRef<HTMLDivElement | null>(null);
+const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
+    const {loading, children, color, disableAnimation, className, style} = props;
 
-    useLayoutEffect(() => {
-        if (containerRef.current && color) {
-            containerRef.current.style.setProperty("--background", color);
-        }
-    }, [color]);
+    if (!loading) {
+        return <div style={{display: 'contents'}}>{children}</div>;
+    }
 
-    const classNames = [styles.container, className, styles.withoutAnimation]
-        .filter(className => disableAnimation ? true : className !== styles.withoutAnimation)
-        .join(" ");
+    const classNames = [
+        styles.container,
+        className,
+        disableAnimation && styles.withoutAnimation,
+    ].filter(Boolean).join(' ');
+
+    const wrapperStyle: WrapperStyle | undefined = color
+        ? {...style, '--react-loader-placeholder-background': color}
+        : style;
 
     return (
-        <Fragment>
-            {loading ?
-                <div className={classNames} style={style} ref={containerRef}>{children}</div> :
-                children}
-        </Fragment>
-    )
-}
+        <div className={classNames} style={wrapperStyle}>
+            {children}
+        </div>
+    );
+};
 
 export default ReactLoaderPlaceholder;
