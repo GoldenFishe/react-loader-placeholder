@@ -3,3 +3,5 @@ dist/
 *.tgz
 .idea/
 .vs/
+test-results/
+playwright-report/

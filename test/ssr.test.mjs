@@ -16,3 +16,20 @@ test('server rendering includes the requested color without layout effects', t =
   }
   assert.equal(errors.mock.callCount(), 0)
 })
+
+test('SSR preserves content and escapes text, class names and CSS values', () => {
+  for (const Component of [Placeholder, require('react-loader-placeholder').default]) {
+    const props = {
+      loading: true,
+      className: 'card" title="other',
+      color: 'url("image.png")',
+      style: Object.freeze({ width: 120 }),
+    }
+    const markup = renderToString(h(Component, props, '<b>Text</b>'))
+    assert.match(markup, /&lt;b&gt;Text&lt;\/b&gt;/)
+    assert.match(markup, /width:120px/)
+    assert.match(markup, /url\(&quot;image.png&quot;\)/)
+    assert.doesNotMatch(markup, / title="other/)
+    assert.deepEqual(props.style, { width: 120 })
+  }
+})

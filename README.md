@@ -56,11 +56,29 @@ for the native build tools.
 
 ```sh
 npm ci
+npx playwright install chromium firefox webkit
 npm test
 npm pack --dry-run
 ```
 
 `npm run build` runs Rslib to generate ESM, CommonJS and their declarations in `dist/`.
 Rslib bundles CSS Modules into each entry and keeps React external.
-`npm test` builds, tests both entry points in jsdom and runs publint.
+`npm test` runs the Node, TypeScript, package and browser checks.
 The prepack script rebuilds the package before packing.
+
+### Tests
+
+- `npm run test:unit` builds the library, tests ESM and CommonJS in jsdom and on
+  the server, checks TypeScript consumers and runs publint.
+- `npm run test:browser` builds the library and runs Playwright against a Vite
+  consumer on Chromium, Firefox and WebKit. CI runs both suites with React 18 and 19.
+- After a build, use `npx playwright test --project=firefox` to run one engine
+  or `npx playwright test --grep @known` to reproduce the known issues.
+
+The final **Browser checks** line separates successful checks from expected
+failures. Playwright includes both in its built-in passed count.
+The cases in `e2e/known.spec.mjs` document layout shifts, nested placeholders,
+pointer and keyboard activation, reduced motion, duplicated CSS, positioning
+and stacking. They run on every test pass. An unexpected success fails CI.
+After fixing a case, remove its `test.fail` annotation and move it to the
+regular suite. No automatic retries are configured.

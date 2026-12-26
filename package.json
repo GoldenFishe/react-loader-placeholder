@@ -20,8 +20,12 @@
   "scripts": {
     "build": "rslib build",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test && publint",
-    "prepack": "npm run build"
+    "test": "npm run test:unit && playwright test",
+    "prepack": "npm run build",
+    "test:unit": "npm run build && node --test && npm run test:types && publint",
+    "test:browser": "npm run build && playwright test",
+    "preview:test": "vite build e2e && vite preview e2e --host 127.0.0.1 --port 4173 --strictPort",
+    "test:types": "tsc --ignoreConfig --strict --noEmit --module nodenext checks/consumer.mts checks/consumer.cts"
   },
   "types": "./dist/index.d.ts",
   "repository": {
@@ -46,6 +50,7 @@
   "homepage": "https://github.com/GoldenFishe/react-loader-placeholder#readme",
   "type": "module",
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@rsbuild/plugin-react": "^2.1.1",
     "@rslib/core": "^1.1.4",
     "@types/react": "^19.3.4",
@@ -54,7 +59,8 @@
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
