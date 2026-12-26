@@ -33,9 +33,12 @@ with `display: contents` by default. It preserves flex and grid layout but
 still counts as a parent for CSS selectors such as `>`. Put sizing, padding
 and borders on children. Use the component where a `div` is valid.
 
-Placeholders require CSS `@scope`. Each wrapper styles only its own marked
-descendants, including elements added later. Browsers without `@scope` show
-the original content and leave controls enabled.
+The nearest wrapper sets the loading state through inherited CSS custom
+properties. An idle wrapper resets those properties, so a parent can load
+without covering a nested section. New descendants pick up the state automatically.
+
+The stylesheet uses CSS cascade layers and `revert-layer`. Browsers without
+cascade layers show the original content and leave controls enabled.
 
 While loading, CSS hides marked content with `visibility: hidden` and shows
 only the `::after` overlay. The original content keeps its layout space but

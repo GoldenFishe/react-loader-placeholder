@@ -28,11 +28,10 @@ for (const [format, load] of [
 
     const { default: Placeholder } = await load()
     const rules = Array.from(document.styleSheets[0].cssRules)
-    const scope = rules.find(rule => rule instanceof window.CSSScopeRule)
-    assert.ok(scope, 'Missing CSS scope for nested placeholders')
-    const overlayRules = element => Array.from(scope.cssRules).filter(({ selectorText }) =>
-      selectorText.endsWith('::after') && element.closest(scope.end)?.matches(scope.start) &&
-      element.matches(selectorText.replace(/::after$/, ''))
+    const layer = rules.find(rule => rule.name === 'react-loader-placeholder')
+    assert.ok(layer, 'Missing placeholder cascade layer')
+    const overlayRules = element => Array.from(layer.cssRules).filter(({ selectorText }) =>
+      selectorText.endsWith('::after') && element.matches(selectorText.replace(/::after$/, ''))
     )
     function Counter() {
       const [count, setCount] = useState(0)
@@ -57,6 +56,7 @@ for (const [format, load] of [
     const keyframes = rules.find(rule => rule instanceof window.CSSKeyframesRule)
     assert.ok(keyframes, 'Missing placeholder keyframes')
     const overlay = overlayRules(button).at(-1).style
+    assert.equal(overlay.content, 'var(--rlp-content)')
     assert.equal(overlay.animation, 'var(--rlp-animation)')
     const animation = () => window.getComputedStyle(wrapper).getPropertyValue('--rlp-animation')
     assert.ok(animation().includes(keyframes.name))

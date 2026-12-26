@@ -19,6 +19,28 @@ test.describe('Layout and interaction regressions', () => {
     expect((await overlay(page.locator('#first'))).visible).toBe(true)
     const child = await overlay(page.locator('#second'))
     expect(child.visible).toBe(false)
+    await expect(page.locator('#second')).toHaveCSS('visibility', 'visible')
+    await expect(page.locator('#second')).toHaveCSS('position', 'static')
+    await expect(page.locator('#second')).toHaveCSS('isolation', 'auto')
+  })
+
+  test('the nearest instance controls dynamically inserted descendants at any depth', async ({ page, render }) => {
+    const inner = loading => render({ scenario: 'nested', loading: true, inner: { loading } })
+    await inner(false)
+    const target = page.locator('#second')
+    await target.evaluate(el => {
+      el.innerHTML = '<button>Nested</button>'
+    })
+    const button = target.locator('button')
+    await button.focus()
+    await expect(button).toBeFocused()
+    await inner(true)
+    await expect(button).not.toBeFocused()
+    await expect(button).toHaveCSS('visibility', 'hidden')
+    await inner(false)
+    await button.focus()
+    await expect(button).toBeFocused()
+    await expect(button).toHaveCSS('visibility', 'visible')
   })
 
   test('nested instance can request its own animation', async ({ page, render }) => {
