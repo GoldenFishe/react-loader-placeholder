@@ -8,6 +8,28 @@ Show animated placeholders over selected elements while data loads. Works with R
 npm install react-loader-placeholder
 ```
 
+## Migrating from 1.x to 2.0
+
+The default import, props and `data-react-loader-placeholder` marker stay the
+same. React 18 and 19 are supported. Install matching versions of React and
+React DOM.
+
+- **Layout.** In 1.x the wrapper disappeared after loading. In 2.0 a `div`
+  stays mounted to preserve child state. Check direct-child selectors such as
+  `.list > .item` and use the component only where a `div` is valid. Move
+  dimensions, padding and flex sizing from the wrapper to a child element.
+- **Styling.** Replace overrides of the old `--background` variable with the
+  `color` prop. The overlay uses `::after`, so mark a wrapper if the element
+  already uses that pseudo-element.
+- **Interaction.** Marked content is now hidden with CSS while loading.
+  Use `disabled={loading}` on controls that must stop accepting input.
+  See [Focus and forms](#focus-and-forms).
+- **Imports.** Import from `react-loader-placeholder` directly. The files in
+  `dist/` have changed. CommonJS consumers can use
+  `const { default: Placeholder } = require('react-loader-placeholder')`.
+- **Browser support.** Check support for CSS cascade layers and `revert-layer`.
+  Browsers without cascade layers display the original content during loading.
+
 ## Usage
 
 ```tsx
@@ -111,6 +133,8 @@ The prepack script rebuilds the package before packing.
 
 - `npm run test:unit` builds the library, tests ESM and CommonJS in jsdom and on
   the server, checks TypeScript consumers and runs publint.
+- After a build, `npm run test:types:min` checks both module formats against
+  `@types/react@18.0.0`. The regular type tests include this check.
 - `npm run test:browser` builds the library and runs Playwright against a Vite
   consumer on Chromium, Firefox and WebKit. CI runs both suites with React 18 and 19.
 - After a build, use `npx playwright test --project=firefox` to run one engine

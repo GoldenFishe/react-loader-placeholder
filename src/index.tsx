@@ -1,4 +1,4 @@
-import type {CSSProperties, ReactNode} from 'react';
+import type {CSSProperties, ReactElement, ReactNode} from 'react';
 
 import styles from './styles.module.css';
 
@@ -33,7 +33,7 @@ type WrapperStyle = CSSProperties & {
  *
  * @param props - Placeholder settings and content.
  */
-const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
+const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps): ReactElement => {
     const {loading, children, color, disableAnimation, className, style} = props;
 
     if (!loading) {

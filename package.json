@@ -1,6 +1,6 @@
 {
   "name": "react-loader-placeholder",
-  "version": "1.1.11",
+  "version": "2.0.0",
   "description": "Animated loading placeholders for React using data attributes",
   "private": false,
   "main": "./dist/index.cjs",
@@ -25,7 +25,8 @@
     "test:unit": "npm run build && node --test && npm run test:types && publint",
     "test:browser": "npm run build && playwright test",
     "preview:test": "vite build e2e && vite preview e2e --host 127.0.0.1 --port 4173 --strictPort",
-    "test:types": "tsc --ignoreConfig --strict --noEmit --module nodenext checks/consumer.mts checks/consumer.cts"
+    "test:types": "tsc --ignoreConfig --strict --noEmit --module nodenext checks/consumer.mts checks/consumer.cts && npm run test:types:min",
+    "test:types:min": "tsc -p checks/tsconfig.react18.json"
   },
   "types": "./dist/index.d.ts",
   "repository": {
@@ -55,10 +56,12 @@
     "@rslib/core": "^1.1.4",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/scheduler": "0.16.8",
     "jsdom": "^31.3.0",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-types-18": "npm:@types/react@18.0.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   },
