@@ -12,7 +12,7 @@ Build **React skeleton screens** with the same JSX you use for loaded content. M
 
 **React 18 & 19** · **TypeScript** · **ESM & CommonJS** · **Zero runtime dependencies**
 
-[Quick start](#quick-start) · [Styling](#styling) · [Props](#props) · [Migration](#migration-from-1x) · [GitHub](https://github.com/GoldenFishe/react-loader-placeholder)
+[Live playground](https://goldenfishe.github.io/react-loader-placeholder/) · [Quick start](#quick-start) · [Styling](#styling) · [Props](#props) · [Migration](#migration-from-1x) · [Releases](https://github.com/GoldenFishe/react-loader-placeholder/releases)
 
 ## Quick start
 

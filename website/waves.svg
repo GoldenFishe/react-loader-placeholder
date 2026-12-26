@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" preserveAspectRatio="none" fill="none">
+ <defs>
+ <linearGradient id="g"><stop stop-color="#ffb092"/><stop offset=".4" stop-color="#fa6cd9"/><stop offset=".7" stop-color="#aea0ff"/><stop offset="1" stop-color="#69fff3"/></linearGradient>
+ </defs>
+<path opacity='.48' stroke='url(#g)' d='M-10 100 C50 50 88 445 176 335 S435 187 495 310 S590 30 650 88'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 108 C50 64 88 437 176 331 S435 187 495 314 S590 42 650 96'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 116 C50 78 88 429 176 327 S435 187 495 318 S590 54 650 104'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 124 C50 92 88 421 176 323 S435 187 495 322 S590 66 650 112'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 132 C50 106 88 413 176 319 S435 187 495 326 S590 78 650 120'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 140 C50 120 88 405 176 315 S435 187 495 330 S590 90 650 128'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 148 C50 134 88 397 176 311 S435 187 495 334 S590 102 650 136'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 156 C50 148 88 389 176 307 S435 187 495 338 S590 114 650 144'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 164 C50 162 88 381 176 303 S435 187 495 342 S590 126 650 152'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 172 C50 176 88 373 176 299 S435 187 495 346 S590 138 650 160'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 180 C50 190 88 365 176 295 S435 187 495 350 S590 150 650 168'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 188 C50 204 88 357 176 291 S435 187 495 354 S590 162 650 176'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 196 C50 218 88 349 176 287 S435 187 495 358 S590 174 650 184'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 204 C50 232 88 341 176 283 S435 187 495 362 S590 186 650 192'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 212 C50 246 88 333 176 279 S435 187 495 366 S590 198 650 200'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 220 C50 260 88 325 176 275 S435 187 495 370 S590 210 650 208'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 228 C50 274 88 317 176 271 S435 187 495 374 S590 222 650 216'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 236 C50 288 88 309 176 267 S435 187 495 378 S590 234 650 224'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 244 C50 302 88 301 176 263 S435 187 495 382 S590 246 650 232'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 252 C50 316 88 293 176 259 S435 187 495 386 S590 258 650 240'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 260 C50 330 88 285 176 255 S435 187 495 390 S590 270 650 248'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 268 C50 344 88 277 176 251 S435 187 495 394 S590 282 650 256'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 276 C50 358 88 269 176 247 S435 187 495 398 S590 294 650 264'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 284 C50 372 88 261 176 243 S435 187 495 402 S590 306 650 272'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 292 C50 386 88 253 176 239 S435 187 495 406 S590 318 650 280'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 300 C50 400 88 245 176 235 S435 187 495 410 S590 330 650 288'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 308 C50 414 88 237 176 231 S435 187 495 414 S590 342 650 296'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 316 C50 428 88 229 176 227 S435 187 495 418 S590 354 650 304'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 324 C50 442 88 221 176 223 S435 187 495 422 S590 366 650 312'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 332 C50 456 88 213 176 219 S435 187 495 426 S590 378 650 320'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 340 C50 470 88 205 176 215 S435 187 495 430 S590 390 650 328'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 348 C50 484 88 197 176 211 S435 187 495 434 S590 402 650 336'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 356 C50 498 88 189 176 207 S435 187 495 438 S590 414 650 344'/>
+<path opacity='.48' stroke='url(#g)' d='M-10 364 C50 512 88 181 176 203 S435 187 495 442 S590 426 650 352'/>
+</svg>

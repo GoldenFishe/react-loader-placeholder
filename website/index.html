@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>React Skeleton Loader — Live Demo &amp; Docs | react-loader-placeholder</title>
+  <meta name="description" content="Build React skeleton screens with your existing JSX. Try animated loading placeholders, customize the gradient and copy working code for React 18 and 19.">
+  <link rel="canonical" href="https://goldenfishe.github.io/react-loader-placeholder/">
+  <meta name="theme-color" content="#fbfaf8">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="react-loader-placeholder — Skeletons for your real UI">
+  <meta property="og:description" content="Use the same JSX for loading and loaded states. Try the interactive React demo and copy your configuration.">
+  <meta property="og:url" content="https://goldenfishe.github.io/react-loader-placeholder/">
+  <meta property="og:image" content="https://goldenfishe.github.io/react-loader-placeholder/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="react-loader-placeholder demo with animated skeletons over playlist details">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "react-loader-placeholder",
+    "description": "React skeleton loader that displays CSS placeholders on marked elements.",
+    "url": "https://goldenfishe.github.io/react-loader-placeholder/",
+    "codeRepository": "https://github.com/GoldenFishe/react-loader-placeholder",
+    "programmingLanguage": "TypeScript",
+    "runtimePlatform": "React",
+    "license": "https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md",
+    "version": "2.0.0",
+    "installUrl": "https://www.npmjs.com/package/react-loader-placeholder",
+    "image": "https://goldenfishe.github.io/react-loader-placeholder/preview.png"
+  }
+  </script>
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.33.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.8 5.62-5.47 5.92.43.38.81 1.11.81 2.24v3.27c0 .32.22.69.83.57A12 12 0 0 0 12 0Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="./mark.svg" alt="" width="35" height="35">react-loader-placeholder</a>
+      <nav aria-label="Documentation">
+        <a href="#playground">Playground</a><a href="#quick-start">Quick start</a><a href="#api">API</a>
+        <a href="#versions">Releases</a>
+      </nav>
+      <a class="github" href="https://github.com/GoldenFishe/react-loader-placeholder"><svg><use href="#github"/></svg> GitHub <svg><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" id="playground">
+      <div class="intro">
+        <a class="version" href="https://github.com/GoldenFishe/react-loader-placeholder/releases/tag/v2.0.0"><span>v2.0.0</span> Release notes <svg><use href="#arrow"/></svg></a>
+        <h1>Skeletons for <br>your <em>real UI.</em></h1>
+        <p>A React skeleton loader for your existing JSX. Mark what’s loading with one data attribute.</p>
+        <div class="actions">
+          <a class="primary" href="#quick-start">Get started <svg><use href="#down"/></svg></a>
+          <a class="text-link" href="https://www.npmjs.com/package/react-loader-placeholder">View on npm <svg><use href="#arrow"/></svg></a>
+        </div>
+        <button class="command" data-copy="install" aria-label="Copy npm install command"><span aria-hidden="true">$</span><code id="install">npm install react-loader-placeholder</code><svg><use href="#copy"/></svg></button>
+      </div>
+      <div id="demo">
+        <noscript>Enable JavaScript to try the interactive playlist. All installation instructions and API documentation are available below.</noscript>
+      </div>
+    </section>
+    <div class="wrap facts">
+      <span><svg viewBox="0 0 28 26"><circle cx="14" cy="13" r="2" fill="currentColor"/><ellipse cx="14" cy="13" rx="13" ry="5"/><ellipse cx="14" cy="13" rx="13" ry="5" transform="rotate(60 14 13)"/><ellipse cx="14" cy="13" rx="13" ry="5" transform="rotate(120 14 13)"/></svg>React 18 &amp; 19</span>
+      <span><b>TS</b>TypeScript included</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2Zm0 20V12m10-5-10 5L2 7m5-2.5 10 5"/></svg>Zero runtime dependencies</span>
+      <span><svg viewBox="0 0 24 24"><path d="M8 5 1 12l7 7M16 5l7 7-7 7M14 3l-4 18"/></svg>ESM &amp; CommonJS</span>
+    </div>
+    <section class="wrap start" id="quick-start">
+      <div>
+        <div class="kicker">Quick start</div>
+        <h2>One component. <br>Two states.</h2>
+        <ol>
+          <li><h3>Install the package</h3><p>Use the npm command above in a project with React and React DOM.</p></li>
+          <li><h3>Wrap your content</h3><p>Pass a boolean to <code>loading</code>. Children stay mounted while the data loads.</p></li>
+          <li><h3>Mark the parts that load</h3><p>Add <code>data-react-loader-placeholder</code> to each DOM element you want to cover. CSS loads automatically.</p></li>
+        </ol>
+      </div>
+      <div class="editor">
+        <div class="editor-bar"><span><i>⚛</i> Track.jsx</span><button data-copy="snippet"><svg><use href="#copy"/></svg>Copy code</button></div>
+        <pre tabindex="0"><code id="snippet"><span class="kw">import</span> Placeholder <span class="kw">from</span> <span class="string">'react-loader-placeholder'</span>
+
+<span class="kw">export default function</span> <span class="tag">Track</span>({ title, artist, loading }) {
+  <span class="kw">const</span> line = { minHeight: <span class="string">'1.5em'</span> }
+
+  <span class="kw">return</span> (
+    &lt;<span class="tag">Placeholder</span> <span class="prop">loading</span>={loading}<span id="options" class="prop"></span>&gt;
+      &lt;<span class="tag">div</span> <span class="prop">aria-busy</span>={loading}&gt;
+        &lt;<span class="tag">div</span> <span class="prop">style</span>={line} <span class="prop">data-react-loader-placeholder</span>&gt;
+          &lt;<span class="tag">strong</span>&gt;{title}&lt;/<span class="tag">strong</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+        &lt;<span class="tag">div</span> <span class="prop">style</span>={line} <span class="prop">data-react-loader-placeholder</span>&gt;
+          {artist}
+        &lt;/<span class="tag">div</span>&gt;
+      &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">Placeholder</span>&gt;
+  )
+}</code></pre>
+        <div class="editor-foot"><span></span> Follows your <a href="#playground">playground settings ↑</a></div>
+      </div>
+    </section>
+    <section class="wrap docs" id="api">
+      <div class="kicker">Reference</div>
+      <h2>Component API</h2>
+      <p>Import <code>ReactLoaderPlaceholderProps</code> from the package root for typed props.</p>
+      <table>
+        <thead><tr><th>Prop</th><th>Type</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><th><code>loading</code></th><td>boolean</td><td>Required. Shows overlays on marked elements when true.</td></tr>
+          <tr><th><code>children</code></th><td>ReactNode</td><td>Required. Your content stays mounted as loading changes.</td></tr>
+          <tr><th><code>color</code></th><td>string</td><td>A CSS background. Defaults to a multicolor gradient.</td></tr>
+          <tr><th><code>disableAnimation</code></th><td>boolean</td><td>Stops the gradient animation. Defaults to false.</td></tr>
+          <tr><th><code>className</code></th><td>string</td><td>Extra classes on the wrapper while loading.</td></tr>
+          <tr><th><code>style</code></th><td>CSSProperties</td><td>Inline styles on the wrapper while loading.</td></tr>
+        </tbody>
+      </table>
+      <h3 class="notes-title">Working with real content</h3>
+      <details open><summary>How do I size a skeleton before the data arrives?</summary><p>The overlay matches the marked element. Reserve text space with <code>min-height</code> and set a width and <code>aspect-ratio</code> on an image wrapper. Mark the wrapper if the element cannot render <code>::after</code> or already uses it.</p></details>
+      <details><summary>Can different sections load independently?</summary><p>Yes. Each nested placeholder sets its own state. Mark individual fields rather than their shared ancestor. Leave static labels unmarked so they stay visible.</p></details>
+      <details><summary>What about accessibility and forms?</summary><p>Motion stops automatically for reduced motion preferences. Keep status messages outside marked content and use <code>aria-busy</code> on the region that is updating. A visual overlay does not guarantee blocked input. Disable controls in your app when needed.</p></details>
+      <details><summary>Which browsers and rendering modes are supported?</summary><p>Version 2 uses CSS cascade layers and <code>revert-layer</code>. Browsers without cascade layers show the original content. Server rendering returns the children, and the CSS is injected when the browser loads the bundle.</p></details>
+    </section>
+    <section class="wrap versions" id="versions">
+      <div class="kicker">Releases</div>
+      <h2>Choose your version</h2>
+      <div class="version-grid">
+        <article><h3>v2.0.0 <span>Latest</span></h3><p>For new projects. A persistent wrapper uses <code>display: contents</code> to keep flex and grid layouts stable.</p><a href="https://github.com/GoldenFishe/react-loader-placeholder/releases/tag/v2.0.0">Release notes <svg><use href="#arrow"/></svg></a><a href="https://github.com/GoldenFishe/react-loader-placeholder#migration-from-1x">Migration guide <svg><use href="#arrow"/></svg></a></article>
+        <article><h3>v1.2.0 <span>Legacy</span></h3><p>For apps that need the original loading-only wrapper and <code>--background</code> overrides. Install with <code>npm i react-loader-placeholder@1</code>.</p><a href="https://github.com/GoldenFishe/react-loader-placeholder/releases/tag/v1.2.0">Release notes <svg><use href="#arrow"/></svg></a><a href="https://github.com/GoldenFishe/react-loader-placeholder/tree/1.x#readme">1.x docs <svg><use href="#arrow"/></svg></a></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#top"><img src="./mark.svg" width="28" height="28" alt="">react-loader-placeholder</a><a href="https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md">MIT License</a><a href="https://github.com/GoldenFishe/react-loader-placeholder/issues">Issues ↗</a><a href="#top">Back to top ↑</a></div></footer>
+  <div id="notice" role="status"></div>
+  <script type="module" src="./demo.jsx"></script>
+</body>
+</html>
