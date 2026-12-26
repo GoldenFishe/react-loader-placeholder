@@ -1,10 +1,16 @@
 # react-loader-placeholder
 
+[![npm version](https://img.shields.io/npm/v/react-loader-placeholder?style=flat-square&logo=npm&logoColor=white&color=cb3837)](https://www.npmjs.com/package/react-loader-placeholder)
+[![Monthly downloads](https://img.shields.io/npm/dm/react-loader-placeholder?style=flat-square&label=downloads&color=1678c2)](https://npm-stat.com/charts.html?package=react-loader-placeholder)
+[![Minified and gzipped bundle size](https://img.shields.io/bundlejs/size/react-loader-placeholder?style=flat-square&label=minzip&color=7952c7)](https://bundlejs.com/?q=react-loader-placeholder)
+[![CI status](https://img.shields.io/github/actions/workflow/status/GoldenFishe/react-loader-placeholder/test.yml?style=flat-square&branch=master&label=CI&logo=githubactions&logoColor=white)](https://github.com/GoldenFishe/react-loader-placeholder/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/npm/l/react-loader-placeholder?style=flat-square&label=license&color=087f75)](https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md)
+
 Build **React skeleton screens** with the same JSX you use for loaded content. Mark the elements that need a loading placeholder and keep the rest of the UI visible.
 
 ![An animated playlist. Album covers, track names and durations load in place while the waveforms and favorite buttons stay visible.](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/master/docs/images/playlist.gif)
 
-**React 18 & 19** · **TypeScript** · **ESM & CommonJS** · **Zero runtime dependencies** · [MIT](https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md)
+**React 18 & 19** · **TypeScript** · **ESM & CommonJS** · **Zero runtime dependencies**
 
 [Quick start](#quick-start) · [Styling](#styling) · [Props](#props) · [Migration](#migration-from-1x) · [GitHub](https://github.com/GoldenFishe/react-loader-placeholder)
 
