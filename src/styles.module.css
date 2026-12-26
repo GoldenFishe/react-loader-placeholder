@@ -2,6 +2,7 @@
     display: contents;
     --react-loader-placeholder-background: linear-gradient(-45deg, #EE7752, #E73C7E, #23A6D5, #23D5AB);
     --rlp-animation: loading 5s ease infinite;
+    --rlp-focus-animation: releaseFocus 0s;
     --rlp-content: '';
     --rlp-visibility: hidden;
     --rlp-interactivity: inert;
@@ -11,6 +12,9 @@
 
 /* An idle instance must not inherit its parent's loading state. */
 [data-rlp-root]:not(.container) {
+    /* WebKit can start an inherited animation even with content: none. */
+    --rlp-animation: none;
+    --rlp-focus-animation: none;
     --rlp-content: none;
     --rlp-visibility: initial;
     --rlp-interactivity: initial;
@@ -53,7 +57,15 @@
         animation: var(--rlp-animation);
         z-index: 1;
     }
+
+    /* Signal retained focus even when the marker changed outside React.
+       This zero-duration animation has no visual effect. */
+    .container [data-react-loader-placeholder="true"]:focus-within::after {
+        animation: var(--rlp-animation), var(--rlp-focus-animation);
+    }
 }
+
+@keyframes releaseFocus {}
 
 @keyframes loading {
     0%, 100% {

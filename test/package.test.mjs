@@ -53,13 +53,18 @@ for (const [format, load] of [
     assert.equal(wrapper.style.getPropertyValue('--react-loader-placeholder-background'), 'red')
     assert.equal(wrapper.firstElementChild, button)
     assert.equal(button.textContent, '1')
-    const keyframes = rules.find(rule => rule instanceof window.CSSKeyframesRule)
-    assert.ok(keyframes, 'Missing placeholder keyframes')
     const overlay = overlayRules(button).at(-1).style
     assert.equal(overlay.content, 'var(--rlp-content)')
     assert.equal(overlay.animation, 'var(--rlp-animation)')
     const animation = () => window.getComputedStyle(wrapper).getPropertyValue('--rlp-animation')
-    assert.ok(animation().includes(keyframes.name))
+    const keyframes = rules.find(rule =>
+      rule instanceof window.CSSKeyframesRule && animation().split(/\s+/).includes(rule.name)
+    )
+    assert.ok(keyframes?.cssRules.length, 'Missing gradient keyframes')
+    const focusAnimation = window.getComputedStyle(wrapper).getPropertyValue('--rlp-focus-animation')
+    assert.ok(rules.some(rule =>
+      rule instanceof window.CSSKeyframesRule && focusAnimation.split(/\s+/).includes(rule.name)
+    ), 'Missing focus signal keyframes')
     assert.equal(overlay.visibility, 'visible')
     assert.equal(overlay.pointerEvents, 'none')
     assert.ok(!button.hasAttribute('inert'))

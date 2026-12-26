@@ -48,6 +48,12 @@ messages and controls that must remain usable outside the marked subtree.
 For independent nested sections, mark their individual content instead of
 a common ancestor.
 
+Some older browsers retain focus on a control that becomes hidden. A
+zero-duration CSS animation signals that case to React, which releases focus
+and blocks input arriving before the signal. Use `disableAnimation` or the
+reduced motion preference to stop the gradient. A global `animation: none
+!important` on pseudo-elements can suppress the focus signal as well.
+
 ## Props
 
 | Prop | Type | Effect |

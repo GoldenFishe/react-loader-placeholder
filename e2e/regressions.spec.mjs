@@ -19,6 +19,7 @@ test.describe('Layout and interaction regressions', () => {
     expect((await overlay(page.locator('#first'))).visible).toBe(true)
     const child = await overlay(page.locator('#second'))
     expect(child.visible).toBe(false)
+    expect(child.animation).toBe('none')
     await expect(page.locator('#second')).toHaveCSS('visibility', 'visible')
     await expect(page.locator('#second')).toHaveCSS('position', 'static')
     await expect(page.locator('#second')).toHaveCSS('isolation', 'auto')
@@ -30,6 +31,7 @@ test.describe('Layout and interaction regressions', () => {
     const target = page.locator('#second')
     await target.evaluate(el => {
       el.innerHTML = '<button>Nested</button>'
+      el.firstChild.onclick = () => { el.firstChild.textContent = 'Activated' }
     })
     const button = target.locator('button')
     await button.focus()
@@ -37,10 +39,14 @@ test.describe('Layout and interaction regressions', () => {
     await inner(true)
     await expect(button).not.toBeFocused()
     await expect(button).toHaveCSS('visibility', 'hidden')
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveText('Nested')
     await inner(false)
     await button.focus()
     await expect(button).toBeFocused()
     await expect(button).toHaveCSS('visibility', 'visible')
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveText('Activated')
   })
 
   test('nested instance can request its own animation', async ({ page, render }) => {
@@ -139,9 +145,18 @@ test.describe('Layout and interaction regressions', () => {
     expect((await overlay(late)).visible).toBe(true)
     await field.focus()
     await expect(field).not.toBeFocused()
+    await page.keyboard.type('blocked')
+    await expect(field).toHaveValue('draft')
     await late.evaluate(el => el.removeAttribute('data-react-loader-placeholder'))
     await field.fill('edited')
     expect((await overlay(late)).visible).toBe(false)
+    // Exercise the first key in the same task, before an animation event can run.
+    const accepted = await field.evaluate(input => {
+      input.parentElement.setAttribute('data-react-loader-placeholder', 'true')
+      return document.activeElement === input &&
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true, cancelable: true }))
+    })
+    expect(accepted).toBe(false)
     await render({ loading: false })
     await expect(disabled).toHaveAttribute('inert', '')
     await expect(field).toHaveValue('edited')

@@ -1,4 +1,4 @@
-import type {CSSProperties, ReactNode} from 'react';
+import type {AnimationEvent, CSSProperties, ReactNode, SyntheticEvent} from 'react';
 
 import styles from './styles.module.css';
 
@@ -20,6 +20,29 @@ export interface ReactLoaderPlaceholderProps {
 type WrapperStyle = CSSProperties & {
     '--react-loader-placeholder-background'?: string;
 };
+
+/** Older engines can keep focus inside content that just became hidden. */
+function releaseHiddenFocus(event: SyntheticEvent<HTMLDivElement>) {
+    const {activeElement: active, defaultView: view} = event.currentTarget.ownerDocument;
+    if (!view || !(active instanceof view.HTMLElement) || active.closest('[data-rlp-root]') !== event.currentTarget) {
+        return;
+    }
+
+    if (!active.closest('[data-react-loader-placeholder="true"]') || view.getComputedStyle(active).visibility !== 'hidden') {
+        return;
+    }
+
+    // Keyboard input can arrive before the browser dispatches animationstart.
+    event.preventDefault();
+    event.stopPropagation();
+    active.blur();
+}
+
+function onAnimationStart(event: AnimationEvent<HTMLDivElement>) {
+    if (event.animationName === styles.releaseFocus) {
+        releaseHiddenFocus(event);
+    }
+}
 
 /**
  * Displays loading placeholders over marked elements without remounting children.
@@ -45,7 +68,15 @@ const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
         : style;
 
     return (
-        <div data-rlp-root="" className={classNames} style={wrapperStyle}>
+        <div
+            data-rlp-root=""
+            className={classNames}
+            style={wrapperStyle}
+            onAnimationStartCapture={onAnimationStart}
+            onKeyDownCapture={releaseHiddenFocus}
+            onBeforeInputCapture={releaseHiddenFocus}
+            onPasteCapture={releaseHiddenFocus}
+        >
             {children}
         </div>
     );
