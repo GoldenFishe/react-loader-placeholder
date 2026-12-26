@@ -125,6 +125,12 @@ footer .wrap,
   letter-spacing: -0.85px;
   gap: 11px;
 }
+.brand::before {
+  content: '';
+  width: 35px;
+  height: 35px;
+  background: url('/mark.svg') center / contain no-repeat;
+}
 nav {
   gap: 34px;
   font-size: 14px;
@@ -804,6 +810,10 @@ footer .brand {
   margin-right: auto;
   font-size: 16px;
 }
+footer .brand::before {
+  width: 28px;
+  height: 28px;
+}
 @container (max-width:445px) {
   .stage {
     padding: 9cqw 5cqw 5cqw;
@@ -934,7 +944,7 @@ footer .brand {
     font-size: 15px;
     gap: 7px;
   }
-  .brand img {
+  .brand::before {
     width: 29px;
     height: 29px;
   }

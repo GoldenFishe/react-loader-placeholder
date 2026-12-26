@@ -4,9 +4,9 @@ import { createRoot } from 'react-dom/client'
 import Placeholder from 'react-loader-placeholder'
 
 const tracks = [
-  ['Burnt Sienna', 'Mira Vale', '3:42', 'sunset'],
-  ['Still Water', 'Northline', '4:18', 'lake'],
-  ['After Midnight', 'June & Orion', '2:56', 'orbit'],
+  ['Burnt Sienna', 'Mira Vale', '3:42', 'sunset', 'Golden sun setting over red and purple hills'],
+  ['Still Water', 'Northline', '4:18', 'lake', 'Turquoise mountain lake framed by pine trees'],
+  ['After Midnight', 'June & Orion', '2:56', 'orbit', 'Ringed purple planet in a starry sky'],
 ]
 
 const backgrounds = {
@@ -34,11 +34,11 @@ function Switch({ label, checked, onChange, disabled = false }) {
 }
 
 function Track({ track, index }) {
-  const [title, artist, time, cover] = track
+  const [title, artist, time, cover, alt] = track
   const [liked, setLiked] = useState(index === 0)
   return (
     <div className="track">
-      <img src={`./${cover}.svg`} width="60" height="60" alt="" />
+      <img src={`./${cover}.svg`} width="60" height="60" alt={alt} />
       <div className="track-info">
         <strong data-react-loader-placeholder>{title}</strong>
         <span data-react-loader-placeholder>{artist}</span>
