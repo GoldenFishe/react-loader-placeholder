@@ -64,6 +64,14 @@ for (const [format, load] of [
     assert.equal(overlay.visibility, 'visible')
     assert.equal(overlay.pointerEvents, 'none')
     assert.ok(!button.hasAttribute('inert'))
+    // Synthetic events let us check delegation independently of CSS hit testing.
+    for (const type of ['keydown', 'beforeinput', 'paste']) {
+      const received = t.mock.fn()
+      host.addEventListener(type, received, { once: true })
+      const event = new window.Event(type, { bubbles: true, cancelable: true })
+      assert.equal(button.dispatchEvent(event), true)
+      assert.equal(received.mock.callCount(), 1)
+    }
     // jsdom loses unresolved background shorthands when background-size is set.
     assert.match(document.head.querySelector('style').textContent, /var\(\s*--react-loader-placeholder-background\s*\)/)
     assert.equal(wrapper.style.getPropertyValue('--background'), '')

@@ -25,7 +25,7 @@ test.describe('Layout and interaction regressions', () => {
     await expect(page.locator('#second')).toHaveCSS('isolation', 'auto')
   })
 
-  test('the nearest instance controls dynamically inserted descendants at any depth', async ({ page, render }) => {
+  test('nested loading hides dynamic children without changing their disabled state', async ({ page, render }) => {
     const inner = loading => render({ scenario: 'nested', loading: true, inner: { loading } })
     await inner(false)
     const target = page.locator('#second')
@@ -37,9 +37,9 @@ test.describe('Layout and interaction regressions', () => {
     await button.focus()
     await expect(button).toBeFocused()
     await inner(true)
-    await expect(button).not.toBeFocused()
     await expect(button).toHaveCSS('visibility', 'hidden')
-    await page.keyboard.press('Enter')
+    expect((await overlay(target)).visible).toBe(true)
+    expect(await button.evaluate(el => el.disabled)).toBe(false)
     await expect(button).toHaveText('Nested')
     await inner(false)
     await button.focus()
@@ -59,12 +59,12 @@ test.describe('Layout and interaction regressions', () => {
     expect(child.animation).not.toBe('none')
   })
 
-  test('Enter cannot activate an obscured button', async ({ page, render }) => {
+  test('an initially hidden button stays out of tab order until loading ends', async ({ page, render }) => {
     await render({ scenario: 'state', loading: true })
     const button = page.locator('button')
     expect((await overlay(button)).visible).toBe(true)
-    await button.focus()
-    await expect(button).not.toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.getByLabel('Draft')).toBeFocused()
     await page.keyboard.press('Enter')
     const count = await button.textContent()
     expect(count).toBe('0')
@@ -130,7 +130,7 @@ test.describe('Layout and interaction regressions', () => {
     expect(top).toBe('dialog')
   })
 
-  test('late markers disable only their own subtree and restore prior inert state', async ({ page, render }) => {
+  test('late markers preserve field values and application-owned inert and disabled states', async ({ page, render }) => {
     await render({ loading: true })
     await page.locator('#plain').evaluate(container => {
       container.innerHTML = '<div id="late"><input style="visibility:visible"></div><button inert data-react-loader-placeholder="true">Disabled</button>'
@@ -143,21 +143,27 @@ test.describe('Layout and interaction regressions', () => {
     await expect(late).toHaveCSS('visibility', 'hidden')
     await expect(field).toHaveCSS('visibility', 'hidden')
     expect((await overlay(late)).visible).toBe(true)
-    await field.focus()
-    await expect(field).not.toBeFocused()
-    await page.keyboard.type('blocked')
+    expect(await field.evaluate(input => input.disabled)).toBe(false)
+    const forwarded = await field.evaluate(input => {
+      const events = []
+      for (const type of ['keydown', 'beforeinput', 'paste']) {
+        input.addEventListener(type, event => events.push(event.type), { once: true })
+        input.dispatchEvent(new Event(type, { bubbles: true, cancelable: true }))
+      }
+      return events
+    })
+    expect(forwarded).toEqual(['keydown', 'beforeinput', 'paste'])
+    await expect(disabled).toHaveAttribute('inert', '')
     await expect(field).toHaveValue('draft')
     await late.evaluate(el => el.removeAttribute('data-react-loader-placeholder'))
     await field.fill('edited')
     expect((await overlay(late)).visible).toBe(false)
-    // Exercise the first key in the same task, before an animation event can run.
-    const accepted = await field.evaluate(input => {
-      input.parentElement.setAttribute('data-react-loader-placeholder', 'true')
-      return document.activeElement === input &&
-        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true, cancelable: true }))
-    })
-    expect(accepted).toBe(false)
+    await field.evaluate(input => { input.disabled = true })
+    await late.evaluate(el => el.setAttribute('data-react-loader-placeholder', 'true'))
+    expect((await overlay(late)).visible).toBe(true)
+    await expect(field).toBeDisabled()
     await render({ loading: false })
+    await expect(field).toBeDisabled()
     await expect(disabled).toHaveAttribute('inert', '')
     await expect(field).toHaveValue('edited')
   })

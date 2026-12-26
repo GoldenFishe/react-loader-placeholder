@@ -40,19 +40,26 @@ without covering a nested section. New descendants pick up the state automatical
 The stylesheet uses CSS cascade layers and `revert-layer`. Browsers without
 cascade layers show the original content and leave controls enabled.
 
-While loading, CSS hides marked content with `visibility: hidden` and shows
-only the `::after` overlay. The original content keeps its layout space but
-is unavailable to pointer and keyboard users and hidden from assistive
-technology. Existing HTML `inert` attributes stay untouched. Keep status
-messages and controls that must remain usable outside the marked subtree.
-For independent nested sections, mark their individual content instead of
-a common ancestor.
+## Focus and forms
 
-The wrapper checks focus when React commits a loading render. It also blocks
-keyboard input and paste on hidden controls. On older engines that keep a
-hidden control focused, changing a marker outside a wrapper render can leave
-focus there until the next input or render. When changing a marker manually,
-blur a focused descendant before hiding it.
+The placeholder is visual. CSS hides marked content with `visibility: hidden`
+and paints the `::after` overlay in its place. The component never moves focus,
+cancels input events or changes `disabled` or `inert` attributes.
+
+Some browsers can keep a previously focused control active or deliver input
+to a hidden field. If editing or submission must stop, disable the controls
+in your application. Mark a wrapper around an input so the overlay can render.
+
+```tsx
+<Placeholder loading={loading}>
+  <div data-react-loader-placeholder="true">
+    <input aria-label="Name" disabled={loading} />
+  </div>
+</Placeholder>
+```
+
+Keep status messages and controls that must remain usable outside the marked
+subtree. For independent nested sections, mark their individual content.
 
 ## Props
 
