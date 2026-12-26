@@ -1053,3 +1053,126 @@ footer .brand::before {
     font-size: 12px;
   }
 }
+
+/* Example gallery and guides */
+.examples {
+  border-top: 1px solid var(--line);
+  padding-block: 80px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+.gallery a {
+  display: block;
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.gallery a:hover {
+  border-color: #a187fa;
+  box-shadow: 0 9px 27px #2810560d;
+}
+.kind {
+  background: #f1edff;
+  color: #5632bd;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font: 700 13px var(--mono);
+}
+.gallery strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font: 750 21px/1.3 var(--title);
+  letter-spacing: -.04em;
+  margin: 16px 0 9px;
+}
+.gallery a > span:last-child {
+  font-size: 15px;
+  color: var(--muted);
+}
+.gallery svg { color: var(--accent) }
+.crumb {
+  color: var(--muted);
+  font: 14px var(--mono);
+}
+.crumb a {
+  color: var(--accent);
+  font: 650 15px Inter;
+}
+.guide h1 {
+  font-size: clamp(46px, 5.1vw, 66px);
+}
+.guide h1 em { display: block; width: fit-content; padding-bottom: .09em }
+.guide .stage { padding: 8cqw; }
+.guide .player { padding-bottom: 4cqw; }
+.guide .player-header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4cqw;
+}
+.guide .player :is(article,section) > button,
+.guide .player :is(article,section) button[aria-pressed] {
+  padding: 10px 16px;
+  color: #5530be;
+  background: #f1edff;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.guide .player button[aria-pressed='true'] { color: #af204c !important }
+.guide .player :is(article,section) > button:hover { background: #e2dbff }
+.guide .player { font-size: clamp(14px, 3cqw, 18px); }
+.guide .player h3, .guide caption { font: 750 23px var(--title); letter-spacing: -.035em; }
+.guide .player li { align-items: center }
+.guide .player li + li { margin: 0; border-top: 1px solid var(--line) }
+.guide .player li::before { content: none }
+.guide .player thead button { color: #5c37c9; font-weight: 700; width: 100%; text-align: right }
+.guide .player :is(th,td) { padding: 12px 9px; font-size: clamp(13px,2.6cqw,16px) }
+.guide .player td:last-child, .guide .player dd { font-variant-numeric: tabular-nums; font-weight: 700 }
+.guide .player dd { color: var(--accent) }
+.guide .player dt { color: var(--muted); font-weight: 550 }
+.guide .player [role=alert] {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: #f5edff;
+  color: #6234ca;
+}
+.guide .start { align-items: start; border-top: 1px solid var(--line); }
+.guide h2 { font-size: clamp(32px, 3.3vw, 44px) }
+.instructions { min-width: 0 }
+.instructions p { color: var(--muted); margin-top: 14px; line-height: 1.75 }
+.instructions h3 { margin-top: 30px }
+.guide pre { font-size: 13px; line-height: 1.7; max-height: 650px }
+.hljs-keyword, .hljs-literal { color: #f995b7 }
+.hljs-title, .hljs-name { color: #83e0dc }
+.hljs-string, .hljs-number { color: #fae1ab }
+.hljs-attr, .hljs-built_in { color: #c8acff }
+@media(max-width: 1050px) {
+  .nav { gap: 15px }
+  nav { gap: 16px }
+}
+@media(max-width: 820px) {
+  .examples { padding-block: 54px }
+  .guide .hero { padding-block: 38px }
+  .guide h1 { font-size: clamp(37px, 9vw, 60px) }
+  .guide .start { padding-block: 48px }
+  .guide .editor { grid-row: 1 }
+  .guide .stage { padding: 6cqw }
+}
+@media(max-width: 540px) {
+  nav { gap: 4px; font-size: clamp(11px, 3.2vw, 14px) }
+  .gallery { gap: 12px; margin-top: 22px }
+  .gallery a { padding: 20px }
+  .guide .player-header { height: 16cqw }
+  .guide .player { padding-bottom: 6cqw }
+  .guide .player h3, .guide caption { font-size: 19px }
+  .guide .player :is(th,td) { padding-inline: 5px }
+  .guide pre { max-height: 68vh }
+}

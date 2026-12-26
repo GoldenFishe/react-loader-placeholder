@@ -1,0 +1,6 @@
+<h2>Zero is a valid result</h2>
+<p>Turn off loading and select zero values. Both counters should display 0. The component treats <code>null</code> as pending, so a real zero never triggers another loading state.</p>
+<h3>Reuse the public types</h3>
+<p>Import <code>ReactLoaderPlaceholderProps</code> from the package root. Use <code>Pick</code> to expose only the styling options. The metrics component owns the loading flag and its children, so callers cannot accidentally override either.</p>
+<h3>Keep the data contract small</h3>
+<p>With strict null checks enabled, optional chaining keeps the first render safe. The two labels remain visible when the data is missing. The values reserve their height independently of the data.</p>

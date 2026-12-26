@@ -1,0 +1,6 @@
+<h2>Keep rows in their columns</h2>
+<p>Click the Plays header to reverse the chart, then turn off loading. The headers stay visible and the chosen order survives the change.</p>
+<h3>Where does the wrapper go?</h3>
+<p>Place <code>Placeholder</code> around the whole table. It renders a div, which is invalid between <code>tbody</code> and <code>tr</code>. Put a marked block inside each cell that needs a loading bar.</p>
+<h3>When the first response is empty</h3>
+<p>Render the expected number of rows for the current page and give empty cell blocks a minimum height. A fixed table layout and explicit header widths keep numeric columns aligned when values arrive.</p>

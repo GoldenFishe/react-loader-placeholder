@@ -63,6 +63,15 @@ For CommonJS use `const { default: Placeholder } = require('react-loader-placeho
 
 Install with `npm install react-loader-placeholder@1`. The loading wrapper is a full-size flex item. When idle, 1.x renders children directly. Toggling loading can remount children. An outer loading wrapper covers marked descendants of an idle nested instance. Use the color prop instead of the legacy `--background` override when migrating to 2.x.
 
+## Interactive examples
+
+- [React Skeleton Loader](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-loader/)
+- [React Skeleton Card](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-card/)
+- [React Skeleton Table](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-table/)
+- [React Skeleton List](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-list/)
+- [React Skeleton Image](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-image/)
+- [React Skeleton Loader with TypeScript](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-loader-typescript/)
+
 ## Project
 
 - [Playground](https://goldenfishe.github.io/react-loader-placeholder/)

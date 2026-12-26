@@ -1,0 +1,6 @@
+<h2>Load one row at a time</h2>
+<p>Keep loading on and add a track. The pending row resolves, a new placeholder appears at the end, and the earlier rows stay readable. Turn loading off to reveal the entire queue.</p>
+<h3>Keep list markup valid</h3>
+<p>Each <code>li</code> owns one placeholder. The row number is visible immediately. Only its title waits for data, so a slow request never blanks the whole list.</p>
+<h3>Connect it to pagination</h3>
+<p>The demo uses unique track names as keys. In a real queue, keep the same stable ID for a pending item and its loaded replacement. Use the next page’s request state for the new rows and keep previously fetched items mounted.</p>

@@ -1,0 +1,6 @@
+<h2>Wait for the actual image</h2>
+<p>Turn off loading to let the browser’s image events control the overlay. Simulate a broken image to see the fallback, then retry to load the artwork again.</p>
+<h3>Why mark the frame?</h3>
+<p>The skeleton uses <code>::after</code>. An <code>img</code> cannot reliably render that pseudo-element. A frame with a fixed aspect ratio reserves the final area while the file downloads.</p>
+<h3>Handle both outcomes</h3>
+<p>Use <code>onLoad</code> to reveal a successful response and <code>onError</code> to replace a broken image with a message. The demo uses intentionally invalid image data for the error button. Setting <code>key={src}</code> gives each new source a fresh pending state.</p>

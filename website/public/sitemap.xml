@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://goldenfishe.github.io/react-loader-placeholder/</loc></url>
+  <url><loc>https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-loader/</loc></url>
+  <url><loc>https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-card/</loc></url>
+  <url><loc>https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-table/</loc></url>
+  <url><loc>https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-list/</loc></url>
+  <url><loc>https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-image/</loc></url>
+  <url><loc>https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-loader-typescript/</loc></url>
 </urlset>

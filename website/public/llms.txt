@@ -11,6 +11,15 @@ Use 2.x for new projects. Both release lines support React 18 and 19, TypeScript
 - [README and migration from 1.x](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/master/README.md)
 - [Legacy 1.x documentation](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/1.x/README.md)
 
+## Interactive examples
+
+- [React Skeleton Loader](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-loader/)
+- [React Skeleton Card](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-card/)
+- [React Skeleton Table](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-table/)
+- [React Skeleton List](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-list/)
+- [React Skeleton Image](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-image/)
+- [React Skeleton Loader with TypeScript](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-loader-typescript/)
+
 ## Source and releases
 
 - [React component and prop types](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/master/src/index.tsx)
