@@ -28,9 +28,17 @@ Styles load automatically in the browser. Mark DOM elements that support a
 `::after` pseudo-element. For images, mark a wrapping element. Reserve space
 for empty content with CSS.
 
-Children stay mounted when `loading` changes. The wrapper is always a `div`.
-When idle it uses `display: contents`, so it has no layout box but still
-counts as a parent for CSS selectors such as `>`. Use it where a `div` is valid.
+Children stay mounted when `loading` changes. The wrapper is always a `div`
+with `display: contents` by default. It preserves flex and grid layout but
+still counts as a parent for CSS selectors such as `>`. Put sizing, padding
+and borders on children. Use the component where a `div` is valid.
+
+In the browser each marked element belongs to its nearest placeholder.
+While loading, marked subtrees become `inert`, including their links and
+form controls. This removes them from keyboard navigation and the accessibility
+tree. Keep status messages and interactive controls outside the marked subtree.
+To load nested sections independently, mark their individual content rather
+than a common ancestor. Effects start when React mounts or hydrates the wrapper.
 
 ## Props
 
@@ -39,7 +47,7 @@ counts as a parent for CSS selectors such as `>`. Use it where a `div` is valid.
 | `loading` | `boolean` | Show overlays on marked descendants. Required. |
 | `children` | `ReactNode` | Content to render. Required. |
 | `color` | `string` | CSS background for the overlay. Removing it restores the default gradient unless overridden by CSS. |
-| `disableAnimation` | `boolean` | Stop the background animation. |
+| `disableAnimation` | `boolean` | Stop the animation. The browser's reduced motion preference also stops it. |
 | `className` | `string` | Add a class to the loading wrapper. |
 | `style` | `CSSProperties` | Apply inline styles to the loading wrapper. |
 
@@ -73,12 +81,5 @@ The prepack script rebuilds the package before packing.
 - `npm run test:browser` builds the library and runs Playwright against a Vite
   consumer on Chromium, Firefox and WebKit. CI runs both suites with React 18 and 19.
 - After a build, use `npx playwright test --project=firefox` to run one engine
-  or `npx playwright test --grep @known` to reproduce the known issues.
-
-The final **Browser checks** line separates successful checks from expected
-failures. Playwright includes both in its built-in passed count.
-The cases in `e2e/known.spec.mjs` document layout shifts, nested placeholders,
-pointer and keyboard activation, reduced motion, duplicated CSS, positioning
-and stacking. They run on every test pass. An unexpected success fails CI.
-After fixing a case, remove its `test.fail` annotation and move it to the
-regular suite. No automatic retries are configured.
+  or `npx playwright test regressions.spec.mjs` for layout, interaction and
+  stylesheet regressions. All cases run without expected failures or retries.

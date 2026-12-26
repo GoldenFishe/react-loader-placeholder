@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test'
 import { test, overlay } from './helpers.mjs'
 
-test.describe('Known issues', { tag: '@known' }, () => {
+test.describe('Layout and interaction regressions', () => {
   for (const layout of ['flex', 'grid']) {
     test(layout + ' keeps items in place during loading', async ({ page, render }) => {
       await page.locator('#app').evaluate((el, display) => { el.style.display = display }, layout)
@@ -10,7 +10,6 @@ test.describe('Known issues', { tag: '@known' }, () => {
       const before = await second.boundingBox()
       await render({ scenario: 'layout', loading: true })
       const during = await second.boundingBox()
-      test.fail(true, 'The loading wrapper becomes a block and regroups the items')
       expect(during).toEqual(before)
     })
   }
@@ -19,7 +18,6 @@ test.describe('Known issues', { tag: '@known' }, () => {
     await render({ scenario: 'nested', loading: true, inner: { loading: false } })
     expect((await overlay(page.locator('#first'))).visible).toBe(true)
     const child = await overlay(page.locator('#second'))
-    test.fail(true, 'The outer descendant selector crosses the inner boundary')
     expect(child.visible).toBe(false)
   })
 
@@ -30,7 +28,6 @@ test.describe('Known issues', { tag: '@known' }, () => {
     })
     expect((await overlay(page.locator('#first'))).animation).toBe('none')
     const child = await overlay(page.locator('#second'))
-    test.fail(true, 'The outer disableAnimation rule also targets the inner instance')
     expect(child.animation).not.toBe('none')
   })
 
@@ -39,20 +36,26 @@ test.describe('Known issues', { tag: '@known' }, () => {
     const button = page.locator('button')
     expect((await overlay(button)).visible).toBe(true)
     await button.focus()
+    await expect(button).not.toBeFocused()
     await page.keyboard.press('Enter')
     const count = await button.textContent()
-    test.fail(true, 'The visual overlay leaves keyboard activation enabled')
     expect(count).toBe('0')
+    await render({ scenario: 'state', loading: false })
+    await button.press('Enter')
+    await expect(button).toHaveText('1')
   })
 
   test('pointer cannot activate an obscured button', async ({ page, render }) => {
     await render({ scenario: 'state', loading: true })
     const button = page.locator('button')
     expect((await overlay(button)).visible).toBe(true)
-    await button.click()
+    const box = await button.boundingBox()
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
     const count = await button.textContent()
-    test.fail(true, 'Clicking the pseudo-element activates its button')
     expect(count).toBe('0')
+    await render({ scenario: 'state', loading: false })
+    await button.click()
+    await expect(button).toHaveText('1')
   })
 
   test('reduced motion stops the gradient', async ({ page, render }) => {
@@ -60,7 +63,6 @@ test.describe('Known issues', { tag: '@known' }, () => {
     await render({ loading: true })
     expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true)
     const target = await overlay(page.locator('#target'))
-    test.fail(true, 'Only the disableAnimation prop stops the animation')
     expect(target.animation).toBe('none')
   })
 
@@ -72,7 +74,6 @@ test.describe('Known issues', { tag: '@known' }, () => {
     expect(await count()).toBe(1)
     await page.evaluate(() => window.loadCommonJS())
     const total = await count()
-    test.fail(true, 'Each bundle injects its own copy of the same stylesheet')
     expect(total).toBe(1)
   })
 
@@ -84,12 +85,13 @@ test.describe('Known issues', { tag: '@known' }, () => {
     await expect(target).toHaveCSS('position', 'absolute')
     await render({ loading: true })
     const position = await target.evaluate(el => getComputedStyle(el).position)
-    test.fail(true, 'The marker selector forces position: relative')
     expect(position).toBe('absolute')
+    await expect(target).toHaveCSS('left', '30px')
   })
 
   test('an overlay stays behind an application dialog', async ({ page, render }) => {
     await render({ loading: true })
+    await expect(page.locator('#target')).toHaveCSS('isolation', 'isolate')
     const top = await page.evaluate(() => {
       const dialog = document.createElement('div')
       dialog.id = 'dialog'
@@ -97,7 +99,38 @@ test.describe('Known issues', { tag: '@known' }, () => {
       document.body.appendChild(dialog)
       return document.elementFromPoint(20, 20).id
     })
-    test.fail(true, 'The overlay uses z-index 99999 outside a local stacking context')
     expect(top).toBe('dialog')
+  })
+
+  test('late markers disable only their own subtree and restore prior inert state', async ({ page, render }) => {
+    await render({ loading: true })
+    await page.locator('#plain').evaluate(container => {
+      container.innerHTML = '<div id="late"><input></div><button inert data-react-loader-placeholder="true">Disabled</button>'
+    })
+    const late = page.locator('#late')
+    const field = late.locator('input')
+    const disabled = page.locator('#plain button')
+    await field.fill('draft')
+    await late.evaluate(el => el.setAttribute('data-react-loader-placeholder', 'true'))
+    await expect(late).toHaveAttribute('inert', '')
+    expect((await overlay(late)).visible).toBe(true)
+    await field.focus()
+    await expect(field).not.toBeFocused()
+    await late.evaluate(el => el.removeAttribute('data-react-loader-placeholder'))
+    await field.fill('edited')
+    expect((await overlay(late)).visible).toBe(false)
+    await render({ loading: false })
+    await expect(disabled).toHaveAttribute('inert', '')
+    await expect(field).toHaveValue('edited')
+  })
+
+  test('inner instance keeps its own color and motion settings when outer loading ends', async ({ page, render }) => {
+    const inner = { loading: true, color: 'blue', disableAnimation: true }
+    for (const loading of [true, false, true]) {
+      await render({ scenario: 'nested', loading, color: 'red', inner })
+      const second = page.locator('#second')
+      expect(await overlay(second)).toMatchObject({ visible: true, color: 'rgb(0, 0, 255)', animation: 'none' })
+      await expect(second).toHaveAttribute('inert', '')
+    }
   })
 })

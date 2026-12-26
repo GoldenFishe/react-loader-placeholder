@@ -1,9 +1,10 @@
 import type {CSSProperties, ReactNode} from 'react';
 
+import {usePlaceholderRef} from './usePlaceholderRef';
 import styles from './styles.module.css';
 
 export interface ReactLoaderPlaceholderProps {
-    /** Show placeholders over descendants marked with `data-react-loader-placeholder="true"`. */
+    /** Cover and temporarily disable descendants marked with `data-react-loader-placeholder="true"`. */
     loading: boolean;
     /** Content that stays mounted while loading changes. */
     children: ReactNode;
@@ -23,15 +24,17 @@ type WrapperStyle = CSSProperties & {
 
 /**
  * Displays loading placeholders over marked elements without remounting children.
- * The wrapper uses `display: contents` when idle.
+ * The wrapper uses `display: contents` so its children retain their layout.
  *
  * @param props - Placeholder settings and content.
  */
 const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
     const {loading, children, color, disableAnimation, className, style} = props;
 
+    const ref = usePlaceholderRef();
+
     if (!loading) {
-        return <div style={{display: 'contents'}}>{children}</div>;
+        return <div data-rlp-root="" style={{display: 'contents'}}>{children}</div>;
     }
 
     const classNames = [
@@ -45,7 +48,7 @@ const ReactLoaderPlaceholder = (props: ReactLoaderPlaceholderProps) => {
         : style;
 
     return (
-        <div className={classNames} style={wrapperStyle}>
+        <div data-rlp-root="" ref={ref} className={classNames} style={wrapperStyle}>
             {children}
         </div>
     );

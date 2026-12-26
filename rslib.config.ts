@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { defineConfig } from '@rslib/core';
 
@@ -12,6 +13,9 @@ export default defineConfig({
         { ...shared, format: 'esm' },
         { ...shared, format: 'cjs', shims: { cjs: { 'import.meta.url': false } } },
     ],
+    tools: {
+        styleLoader: { styleTagTransform: resolve('styleTagTransform.cjs') },
+    },
     output: {
         target: 'web',
         injectStyles: true,

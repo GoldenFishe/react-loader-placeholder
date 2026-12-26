@@ -16,5 +16,5 @@ export default defineConfig({
   workers: 3,
   retries: 0,
   forbidOnly: true,
-  reporter: [['list'], ['./e2e/summary.mjs']],
+  reporter: 'list',
 })
