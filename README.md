@@ -1,121 +1,131 @@
 # react-loader-placeholder
 
-Show animated placeholders over selected elements while data loads. Works with React 18 and 19.
+Build **React skeleton screens** with the same JSX you use for loaded content. Mark the elements that need a loading placeholder and keep the rest of the UI visible.
 
-## Install
+![An animated playlist. Album covers, track names and durations load in place while the waveforms and favorite buttons stay visible.](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/master/docs/images/playlist.gif)
+
+**React 18 & 19** · **TypeScript** · **ESM & CommonJS** · **Zero runtime dependencies** · [MIT](https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md)
+
+[Quick start](#quick-start) · [Styling](#styling) · [Props](#props) · [Migration](#migration-from-1x) · [GitHub](https://github.com/GoldenFishe/react-loader-placeholder)
+
+## Quick start
+
+Install the package in a project that already uses React and React DOM.
 
 ```sh
 npm install react-loader-placeholder
 ```
 
-## Migrating from 1.x to 2.0
-
-The default import, props and `data-react-loader-placeholder` marker stay the
-same. React 18 and 19 are supported. Install matching versions of React and
-React DOM.
-
-- **Layout.** In 1.x the wrapper disappeared after loading. In 2.0 a `div`
-  stays mounted to preserve child state. Check direct-child selectors such as
-  `.list > .item` and use the component only where a `div` is valid. Move
-  dimensions, padding and flex sizing from the wrapper to a child element.
-- **Styling.** Replace overrides of the old `--background` variable with the
-  `color` prop. The overlay uses `::after`, so mark a wrapper if the element
-  already uses that pseudo-element.
-- **Interaction.** Marked content is now hidden with CSS while loading.
-  Use `disabled={loading}` on controls that must stop accepting input.
-  See [Focus and forms](#focus-and-forms).
-- **Imports.** Import from `react-loader-placeholder` directly. The files in
-  `dist/` have changed. CommonJS consumers can use
-  `const { default: Placeholder } = require('react-loader-placeholder')`.
-- **Browser support.** Check support for CSS cascade layers and `revert-layer`.
-  Browsers without cascade layers display the original content during loading.
-
-## Usage
+Wrap your UI in `<Placeholder>` and set `data-react-loader-placeholder={true}` on each DOM element you want to cover. The package loads its CSS automatically in the browser.
 
 ```tsx
 import Placeholder from 'react-loader-placeholder'
 
-export function Profile({ loading, name }: { loading: boolean; name?: string }) {
+type Track = { title: string; artist: string }
+
+export function TrackRow({ track }: { track: Track | null }) {
+  const loading = track === null
+
   return (
     <Placeholder loading={loading}>
-      <h2 data-react-loader-placeholder={true} style={{ minHeight: '1lh' }}>
-        {name}
-      </h2>
+      <article aria-busy={loading}>
+        <strong>Now playing</strong>
+        <div data-react-loader-placeholder={true} style={{ minHeight: '1.5em' }}>
+          {track?.title}
+        </div>
+        <div data-react-loader-placeholder={true} style={{ minHeight: '1.5em' }}>
+          {track?.artist}
+        </div>
+      </article>
     </Placeholder>
   )
 }
 ```
 
-Styles load automatically in the browser. Reserve space for empty content with CSS.
+Pass `null` to show two animated bars. Pass a track to reveal its title and artist. The **Now playing** label stays visible in both states.
 
-**Keep `::after` free on marked elements.** The overlay uses that pseudo-element.
-If your CSS already uses it for an icon, label or decoration, the styles can
-conflict. This can happen even when a nested placeholder has `loading={false}`
-if an outer placeholder is loading.
+**Reserve space for missing data.** The overlay follows the size of its element. Use `min-height` for empty text and a width plus `aspect-ratio` for artwork. The loader cannot infer the length of text that has not arrived yet.
 
-For elements that already use `::after` or cannot render it (such as `img`),
-put the marker on a wrapper with an unused `::after`.
+## Styling
+
+![Three skeleton styles on the same card layout. The default multicolor gradient, a solid blue-gray fill and a purple gradient.](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/master/docs/images/backgrounds.png)
+
+The `color` prop accepts a CSS background. Omit it for the default animated gradient. For a solid fill, turn off the animation.
 
 ```tsx
-<div data-react-loader-placeholder={true}>
-  <span className="price">{amount}</span>
+<Placeholder loading={loading} color="#a8bad2" disableAnimation>
+  <div data-react-loader-placeholder={true} style={{ minHeight: 24 }}>
+    {title}
+  </div>
+</Placeholder>
+```
+
+For a custom gradient, use `color="linear-gradient(105deg, #6337ce, #c6b6ff, #6337ce)"`. The animation stops automatically when the user prefers reduced motion.
+
+### Images and custom pseudo-elements
+
+**Keep `::after` free on marked elements.** The skeleton uses that pseudo-element. If your CSS uses it for a badge or icon, the two styles can conflict, even inside an idle nested placeholder while its parent is loading.
+
+For images and elements that already use `::after`, mark a wrapper instead.
+
+```tsx
+<div data-react-loader-placeholder={true} style={{ width: 80, aspectRatio: '1' }}>
+  {coverUrl && <img src={coverUrl} alt="Album cover" width={80} height={80} />}
 </div>
 ```
 
-Children stay mounted when `loading` changes. The wrapper is always a `div`
-with `display: contents` by default. It preserves flex and grid layout but
-still counts as a parent for CSS selectors such as `>`. Put sizing, padding
-and borders on children. Use the component where a `div` is valid.
+## Props
 
-The nearest wrapper sets the loading state through inherited CSS custom
-properties. An idle wrapper resets those properties, so a parent can load
-without covering a nested section. New descendants pick up the state automatically.
+| Prop | Type and behavior |
+| --- | --- |
+| `loading` | `boolean` · **Required.** Shows overlays on marked elements when true. |
+| `children` | `ReactNode` · **Required.** Stays mounted when loading changes. |
+| `color` | `string` · Sets the background. Defaults to a multicolor gradient. |
+| `disableAnimation` | `boolean` · Stops motion without hiding the overlay. Defaults to `false`. |
+| `className` | `string` · Adds classes to the wrapper while loading. |
+| `style` | `CSSProperties` · Sets inline styles on the wrapper while loading. |
 
-The stylesheet uses CSS cascade layers and `revert-layer`. Browsers without
-cascade layers show the original content and leave controls enabled.
+TypeScript consumers can import `ReactLoaderPlaceholderProps` from the package root.
 
-## Focus and forms
+### Selective and nested loading
 
-The placeholder is visual. CSS hides marked content with `visibility: hidden`
-and paints the `::after` overlay in its place. The component never moves focus,
-cancels input events or changes `disabled` or `inert` attributes.
+- Set `data-react-loader-placeholder={false}` or omit the attribute to leave an element uncovered. A marked ancestor still hides its subtree.
+- Give independently loaded sections their own `<Placeholder>`. The nearest wrapper controls the loading state. Newly inserted elements pick it up automatically.
+- Mark the individual fields of each section. Marking the entire card covers everything inside it.
 
-Some browsers can keep a previously focused control active or deliver input
-to a hidden field. If editing or submission must stop, disable the controls
-in your application. Mark a wrapper around an input so the overlay can render.
+### Focus and forms
+
+The placeholder is visual. CSS hides marked content with `visibility: hidden` and paints an overlay in its place. The component never moves focus, cancels input events or changes `disabled` or `inert` attributes.
+
+A previously focused control can still receive input in some browsers. **Disable controls in your application when editing or submission must stop.** Keep status messages and controls that must remain usable outside the marked subtree.
 
 ```tsx
 <Placeholder loading={loading}>
-  <div data-react-loader-placeholder="true">
+  <div data-react-loader-placeholder={true}>
     <input aria-label="Name" disabled={loading} />
   </div>
 </Placeholder>
 ```
 
-Keep status messages and controls that must remain usable outside the marked
-subtree. For independent nested sections, mark their individual content.
+## Compatibility
 
-## Props
+- **React** — use matching versions of React and React DOM, either 18 or 19. Both are peer dependencies.
+- **Browsers** — the stylesheet uses CSS cascade layers and `revert-layer`. Browsers without cascade layers show the original content and leave controls enabled.
+- **Server rendering** — children render on the server. The browser injects the styles when it loads the JavaScript bundle.
+- **CommonJS** — use `const { default: Placeholder } = require('react-loader-placeholder')`. Both module formats include TypeScript declarations.
 
-| Prop | Type | Effect |
-| --- | --- | --- |
-| `loading` | `boolean` | Show overlays on marked descendants. Required. |
-| `children` | `ReactNode` | Content to render. Required. |
-| `color` | `string` | CSS background for the overlay. Removing it restores the default gradient unless overridden by CSS. |
-| `disableAnimation` | `boolean` | Stop the animation. The browser's reduced motion preference also stops it. |
-| `className` | `string` | Add a class to the loading wrapper. |
-| `style` | `CSSProperties` | Apply inline styles to the loading wrapper. |
+## Migration from 1.x
 
-## Package formats
+Keep your default import, props and `data-react-loader-placeholder` markers. Check these changes before upgrading.
 
-Use the default import in ES modules or
-`const { default: Placeholder } = require('react-loader-placeholder')` in CommonJS.
-Both formats include TypeScript declarations. React and React DOM are peer dependencies.
+1. **Wrapper and layout.** In 1.x the wrapper disappeared after loading. In 2.0 a `div` stays mounted to preserve child state. It uses `display: contents` by default. Move sizing, padding, borders and flex sizing to a child. Check direct-child selectors such as `.list > .item` and use the component where a `div` is valid.
+2. **Styling.** Replace overrides of the old `--background` variable with the `color` prop. Check [images and custom pseudo-elements](#images-and-custom-pseudo-elements).
+3. **Interaction.** Marked content is hidden during loading. Review [focus and forms](#focus-and-forms) before using it around controls.
+4. **Imports and browsers.** Import from `react-loader-placeholder` directly. The files in `dist/` have changed. Check [compatibility](#compatibility) for CSS requirements.
 
 ## Development
 
-Use the Node.js version in `.nvmrc` and npm 12. Keep optional dependencies enabled
-for the native build tools.
+Use the Node.js version in `.nvmrc` and npm 12. Keep optional dependencies enabled for the native build tools.
 
 ```sh
 npm ci
@@ -124,19 +134,10 @@ npm test
 npm pack --dry-run
 ```
 
-`npm run build` runs Rslib to generate ESM, CommonJS and their declarations in `dist/`.
-Rslib bundles CSS Modules into each entry and keeps React external.
-`npm test` runs the Node, TypeScript, package and browser checks.
-The prepack script rebuilds the package before packing.
+- `npm run build` produces ESM, CommonJS and their declarations in `dist/` using Rslib. The prepack script rebuilds the package.
+- `npm run test:unit` builds the library, tests both entry points in jsdom and on the server, checks TypeScript consumers and runs publint.
+- `npm run test:types:min` checks the built declarations against `@types/react@18.0.0`. The regular type tests include this check.
+- `npm run test:browser` runs the Vite example in Chromium, Firefox and WebKit. CI runs the suites with React 18 and 19.
+- After building, run `npx playwright test --project=firefox` for one engine or `npx playwright test regressions.spec.mjs` for layout and interaction regressions.
 
-### Tests
-
-- `npm run test:unit` builds the library, tests ESM and CommonJS in jsdom and on
-  the server, checks TypeScript consumers and runs publint.
-- After a build, `npm run test:types:min` checks both module formats against
-  `@types/react@18.0.0`. The regular type tests include this check.
-- `npm run test:browser` builds the library and runs Playwright against a Vite
-  consumer on Chromium, Firefox and WebKit. CI runs both suites with React 18 and 19.
-- After a build, use `npx playwright test --project=firefox` to run one engine
-  or `npx playwright test regressions.spec.mjs` for layout, interaction and
-  stylesheet regressions. All cases run without expected failures or retries.
+[Report an issue](https://github.com/GoldenFishe/react-loader-placeholder/issues) · [npm package](https://www.npmjs.com/package/react-loader-placeholder) · [MIT license](https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md)

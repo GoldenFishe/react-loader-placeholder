@@ -1,9 +1,37 @@
 {
   "name": "react-loader-placeholder",
   "version": "2.0.0",
-  "description": "Animated loading placeholders for React using data attributes",
+  "description": "React skeleton loader for existing layouts. Add animated loading placeholders with a data attribute. Includes TypeScript types.",
+  "keywords": [
+    "react",
+    "react-skeleton-loader",
+    "loading-skeleton",
+    "skeleton-loader",
+    "skeleton-screen",
+    "loading-placeholder",
+    "content-loader",
+    "skeleton",
+    "placeholder",
+    "loading",
+    "loader",
+    "css-animation",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Riazanov Anton <ag.riazanov@gmail.com>",
+  "homepage": "https://github.com/GoldenFishe/react-loader-placeholder#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GoldenFishe/react-loader-placeholder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GoldenFishe/react-loader-placeholder/issues"
+  },
   "private": false,
+  "type": "module",
   "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": {
@@ -17,6 +45,13 @@
       "default": "./dist/index.js"
     }
   },
+  "sideEffects": true,
+  "files": [
+    "dist/index.js",
+    "dist/index.cjs",
+    "dist/index.d.ts",
+    "dist/index.d.cts"
+  ],
   "scripts": {
     "build": "rslib build",
     "typecheck": "tsc --noEmit",
@@ -28,28 +63,6 @@
     "test:types": "tsc --ignoreConfig --strict --noEmit --module nodenext checks/consumer.mts checks/consumer.cts && npm run test:types:min",
     "test:types:min": "tsc -p checks/tsconfig.react18.json"
   },
-  "types": "./dist/index.d.ts",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/GoldenFishe/react-loader-placeholder.git"
-  },
-  "keywords": [
-    "react",
-    "loading",
-    "loader",
-    "placeholder",
-    "progress",
-    "spinner",
-    "awesome",
-    "skeleton"
-  ],
-  "author": "Riazanov Anton <ag.riazanov@gmail.com>",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/GoldenFishe/react-loader-placeholder/issues"
-  },
-  "homepage": "https://github.com/GoldenFishe/react-loader-placeholder#readme",
-  "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@rsbuild/plugin-react": "^2.1.1",
@@ -69,14 +82,6 @@
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   },
-  "files": [
-    "dist/index.js",
-    "dist/index.cjs",
-    "dist/index.d.ts",
-    "dist/index.d.cts"
-  ],
-  "module": "./dist/index.js",
-  "sideEffects": true,
   "devEngines": {
     "runtime": {
       "name": "node",
