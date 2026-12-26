@@ -1,0 +1,14 @@
+{
+  "name": "react-loader-placeholder — React Skeleton Loader",
+  "short_name": "React Skeleton",
+  "description": "Interactive playground, installation guide and API reference for react-loader-placeholder.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#fcfbfa",
+  "theme_color": "#fbfaf8",
+  "icons": [
+    { "src": "./mark.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

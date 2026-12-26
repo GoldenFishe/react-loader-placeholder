@@ -1,0 +1,20 @@
+# react-loader-placeholder
+
+> React skeleton loader for existing JSX. Mark DOM elements with `data-react-loader-placeholder` to show animated CSS overlays while loading.
+
+Use 2.x for new projects. Both release lines support React 18 and 19, TypeScript, ESM and CommonJS.
+
+## Documentation
+
+- [Full usage guide and API](https://goldenfishe.github.io/react-loader-placeholder/llms-full.txt)
+- [Interactive playground](https://goldenfishe.github.io/react-loader-placeholder/)
+- [README and migration from 1.x](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/master/README.md)
+- [Legacy 1.x documentation](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/1.x/README.md)
+
+## Source and releases
+
+- [React component and prop types](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/master/src/index.tsx)
+- [Placeholder styles](https://raw.githubusercontent.com/GoldenFishe/react-loader-placeholder/master/src/styles.module.css)
+- [npm package](https://www.npmjs.com/package/react-loader-placeholder)
+- [Release notes](https://github.com/GoldenFishe/react-loader-placeholder/releases)
+- [MIT license](https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md)

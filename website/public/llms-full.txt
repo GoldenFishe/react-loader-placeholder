@@ -1,0 +1,71 @@
+# react-loader-placeholder
+
+> A React component that draws loading placeholders over selected parts of existing JSX. The same children render during and after loading.
+
+## Installation
+
+Use matching versions of React and React DOM (18 or 19). Both are peer dependencies.
+
+```sh
+npm install react-loader-placeholder
+```
+
+The default export is the component. The package includes TypeScript declarations and injects CSS when the browser loads the JavaScript bundle.
+
+## Example for 2.x
+
+```tsx
+import Placeholder from 'react-loader-placeholder'
+
+type Track = { title: string; artist: string }
+
+export function TrackRow({ track }: { track: Track | null }) {
+  const loading = track === null
+  const line = { minHeight: '1.5em' }
+
+  return (
+    <Placeholder loading={loading}>
+      <article aria-busy={loading}>
+        <strong>Now playing</strong>
+        <div data-react-loader-placeholder style={line}>{track?.title}</div>
+        <div data-react-loader-placeholder style={line}>{track?.artist}</div>
+      </article>
+    </Placeholder>
+  )
+}
+```
+
+With a null track, the two lines show skeletons and the label remains visible. With a track, the same elements display its title and artist.
+
+## API
+
+Import the type with `import type { ReactLoaderPlaceholderProps } from 'react-loader-placeholder'`.
+For CommonJS use `const { default: Placeholder } = require('react-loader-placeholder')`.
+
+- `loading` (boolean, required) shows overlays when true.
+- `children` (ReactNode, required) stays mounted as loading changes in 2.x.
+- `color` (string) accepts a CSS background, including gradients. Omitting it restores the default multicolor gradient.
+- `disableAnimation` (boolean, default false) stops motion while keeping the overlay visible. Reduced motion preferences also stop the animation.
+- `className` (string) adds classes to the wrapper during loading.
+- `style` (CSSProperties) applies inline styles to the wrapper during loading.
+
+## Layout, nesting and accessibility
+
+- Put the marker on a DOM element. In JSX, the bare attribute is equivalent to `data-react-loader-placeholder={true}`. Omit it or set it to false to opt out. A marked ancestor still covers its subtree.
+- Give empty elements dimensions. Use a minimum height for text or a width and aspect ratio for artwork. The overlay uses the existing box and cannot predict unknown content size.
+- The overlay uses `::after`. Mark a wrapper for images, inputs and elements that already use that pseudo-element.
+- In 2.x a persistent div uses `display: contents` by default. Put dimensions and borders on children. Account for the wrapper in direct-child selectors and only use it where a div is valid.
+- Nested placeholders have independent loading states. Mark individual fields, leaving shared ancestors unmarked.
+- Disable controls in your application when input must stop. The component does not move focus or cancel events. Keep status messages outside marked content.
+- Server rendering returns the children. Browsers without CSS cascade layers show the original content. Version 2 uses cascade layers and `revert-layer`.
+
+## Legacy 1.x
+
+Install with `npm install react-loader-placeholder@1`. The loading wrapper is a full-size flex item. When idle, 1.x renders children directly. Toggling loading can remount children. An outer loading wrapper covers marked descendants of an idle nested instance. Use the color prop instead of the legacy `--background` override when migrating to 2.x.
+
+## Project
+
+- [Playground](https://goldenfishe.github.io/react-loader-placeholder/)
+- [Source and documentation](https://github.com/GoldenFishe/react-loader-placeholder)
+- [npm](https://www.npmjs.com/package/react-loader-placeholder)
+- [MIT license](https://github.com/GoldenFishe/react-loader-placeholder/blob/master/LICENSE.md)
