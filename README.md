@@ -24,9 +24,21 @@ export function Profile({ loading, name }: { loading: boolean; name?: string }) 
 }
 ```
 
-Styles load automatically in the browser. Mark DOM elements that support a
-`::after` pseudo-element. For images, mark a wrapping element. Reserve space
-for empty content with CSS.
+Styles load automatically in the browser. Reserve space for empty content with CSS.
+
+**Keep `::after` free on marked elements.** The overlay uses that pseudo-element.
+If your CSS already uses it for an icon, label or decoration, the styles can
+conflict. This can happen even when a nested placeholder has `loading={false}`
+if an outer placeholder is loading.
+
+For elements that already use `::after` or cannot render it (such as `img`),
+put the marker on a wrapper with an unused `::after`.
+
+```tsx
+<div data-react-loader-placeholder={true}>
+  <span className="price">{amount}</span>
+</div>
+```
 
 Children stay mounted when `loading` changes. The wrapper is always a `div`
 with `display: contents` by default. It preserves flex and grid layout but

@@ -23,6 +23,11 @@ type WrapperStyle = CSSProperties & {
 
 /**
  * Displays loading placeholders over marked elements without remounting children.
+ * The overlay uses `::after` on each marked element. If the element already
+ * uses `::after` or cannot render it, mark a wrapper with an unused `::after`.
+ * An outer loading placeholder can affect custom `::after` styles even when
+ * a nested placeholder has `loading={false}`.
+ *
  * The wrapper uses `display: contents` so its children retain their layout.
  * The application owns focus and must disable controls when input must be blocked.
  *
