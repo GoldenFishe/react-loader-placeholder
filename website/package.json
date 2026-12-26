@@ -10,6 +10,7 @@
   "dependencies": {
     "@fontsource-variable/inter": "6.0.0",
     "@fontsource-variable/plus-jakarta-sans": "6.0.0",
+    "@stackblitz/sdk": "1.11.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-loader-placeholder": "2.0.0"

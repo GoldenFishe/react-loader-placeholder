@@ -30,7 +30,7 @@
         <p>{{description}}</p>
         <div class="actions">
           <a href="#code" class="primary">View code <svg><use href="#down"/></svg></a>
-          <a href="../../#api" class="text-link">Component API <svg><use href="#arrow"/></svg></a>
+          <button class="text-link" id="stackblitz" data-file="{{file}}" hidden>Open in StackBlitz <svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
         <button class="command" data-copy="install" aria-label="Copy npm install command"><span aria-hidden="true">$</span><code id="install">npm install react-loader-placeholder</code><svg><use href="#copy"/></svg></button>
       </div>
@@ -42,6 +42,7 @@
       <div class="instructions">
         <div class="kicker">How it works</div>
         {{article}}
+        <a href="../../#api" class="text-link">Component API <svg><use href="#arrow"/></svg></a>
         <p>Save the code as <code>{{file}}</code> and render the default export in a React 18 or 19 app with React DOM and <code>react-loader-placeholder</code> installed.</p>
       </div>
       <div class="editor">

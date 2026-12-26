@@ -12,7 +12,7 @@ Build **React skeleton screens** with the same JSX you use for loaded content. M
 
 **React 18 & 19** · **TypeScript** · **ESM & CommonJS** · **Zero runtime dependencies**
 
-[Live playground](https://goldenfishe.github.io/react-loader-placeholder/) · [Quick start](#quick-start) · [Styling](#styling) · [Props](#props) · [Migration](#migration-from-1x) · [Releases](https://github.com/GoldenFishe/react-loader-placeholder/releases)
+[Live playground](https://goldenfishe.github.io/react-loader-placeholder/) · [Quick start](#quick-start) · [Examples](#examples) · [Styling](#styling) · [Props](#props) · [Migration](#migration-from-1x) · [Releases](https://github.com/GoldenFishe/react-loader-placeholder/releases)
 
 ## Quick start
 
@@ -51,6 +51,19 @@ export function TrackRow({ track }: { track: Track | null }) {
 Pass `null` to show two animated bars. Pass a track to reveal its title and artist. The **Now playing** label stays visible in both states.
 
 **Reserve space for missing data.** The overlay follows the size of its element. Use `min-height` for empty text and a width plus `aspect-ratio` for artwork. The loader cannot infer the length of text that has not arrived yet.
+
+## Examples
+
+Toggle loading in each live demo, copy the component, or choose **Open in StackBlitz** to edit it in your browser.
+
+| Live example | What to try |
+| --- | --- |
+| [Music player](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-loader/) | Keep a saved track selected across loading states. |
+| [Album card](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-card/) | Load artwork and text independently. |
+| [Sortable table](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-table/) | Keep column headers visible while rows load. |
+| [Paginated list](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-list/) | Append tracks without hiding earlier rows. |
+| [Image](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-image/) | Reserve space and retry a failed image. |
+| [TypeScript](https://goldenfishe.github.io/react-loader-placeholder/examples/react-skeleton-loader-typescript/) | Distinguish missing data from zero values. |
 
 ## Styling
 

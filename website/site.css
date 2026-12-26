@@ -218,6 +218,7 @@ h1 em {
   letter-spacing: -0.03em;
 }
 .actions {
+  flex-wrap: wrap;
   gap: 26px;
   margin: 33px 0 23px;
 }
@@ -230,6 +231,9 @@ h1 em {
     inset 0 1px 0 #ffffff38;
   padding: 14px 21px;
   gap: 17px;
+}
+.text-link[hidden] {
+  display: none;
 }
 .text-link {
   font-size: 15px;
