@@ -22,7 +22,7 @@ Install the package in a project that already uses React and React DOM.
 npm install react-loader-placeholder
 ```
 
-Wrap your UI in `<Placeholder>` and set `data-react-loader-placeholder={true}` on each DOM element you want to cover. The package loads its CSS automatically in the browser.
+Wrap your UI in `<Placeholder>` and set `data-react-loader-placeholder` on each DOM element you want to cover. The package loads its CSS automatically in the browser.
 
 ```tsx
 import Placeholder from 'react-loader-placeholder'
@@ -36,10 +36,10 @@ export function TrackRow({ track }: { track: Track | null }) {
     <Placeholder loading={loading}>
       <article aria-busy={loading}>
         <strong>Now playing</strong>
-        <div data-react-loader-placeholder={true} style={{ minHeight: '1.5em' }}>
+        <div data-react-loader-placeholder style={{ minHeight: '1.5em' }}>
           {track?.title}
         </div>
-        <div data-react-loader-placeholder={true} style={{ minHeight: '1.5em' }}>
+        <div data-react-loader-placeholder style={{ minHeight: '1.5em' }}>
           {track?.artist}
         </div>
       </article>
@@ -60,7 +60,7 @@ The `color` prop accepts a CSS background. Omit it for the default animated grad
 
 ```tsx
 <Placeholder loading={loading} color="#a8bad2" disableAnimation>
-  <div data-react-loader-placeholder={true} style={{ minHeight: 24 }}>
+  <div data-react-loader-placeholder style={{ minHeight: 24 }}>
     {title}
   </div>
 </Placeholder>
@@ -75,7 +75,7 @@ For a custom gradient, use `color="linear-gradient(105deg, #6337ce, #c6b6ff, #63
 For images and elements that already use `::after`, mark a wrapper instead.
 
 ```tsx
-<div data-react-loader-placeholder={true} style={{ width: 80, aspectRatio: '1' }}>
+<div data-react-loader-placeholder style={{ width: 80, aspectRatio: '1' }}>
   {coverUrl && <img src={coverUrl} alt="Album cover" width={80} height={80} />}
 </div>
 ```
@@ -107,7 +107,7 @@ A previously focused control can still receive input in some browsers. **Disable
 
 ```tsx
 <Placeholder loading={loading}>
-  <div data-react-loader-placeholder={true}>
+  <div data-react-loader-placeholder>
     <input aria-label="Name" disabled={loading} />
   </div>
 </Placeholder>
