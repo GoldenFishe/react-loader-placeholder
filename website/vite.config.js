@@ -90,6 +90,17 @@ export default defineConfig({
   },
   plugins: [{
     name: 'documentation',
+    generateBundle() {
+      const urls = [base, ...pages.map(page => base + path(page))]
+      const xml = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ...urls.map(url => `  <url><loc>${escape(url)}</loc></url>`),
+        '</urlset>',
+      ]
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml.join('\n') + '\n' })
+      this.emitFile({ type: 'asset', fileName: 'sitemap.txt', source: urls.join('\n') + '\n' })
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html, { path: pathname }) {
